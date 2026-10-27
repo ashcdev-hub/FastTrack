@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, ScrollView, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
@@ -40,9 +41,9 @@ export function EditQuickAddModal({ visible, selectedFoods, onSave, onClose }: E
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated, maxHeight: "85%" }}>
+        <GlassSheet className="p-6" style={{ maxHeight: "85%" }}>
           <View className="flex-row justify-between items-center mb-4">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20 }}>Quick Add Foods</Text>
             <Pressable onPress={handleSave}>
@@ -85,7 +86,7 @@ export function EditQuickAddModal({ visible, selectedFoods, onSave, onClose }: E
               Save ({selected.length} selected)
             </Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

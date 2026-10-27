@@ -44,7 +44,7 @@ export function getPhaseDef(phase: CyclePhase): PhaseDef {
   return PHASE_DEFS[phase];
 }
 
-export function getPhaseColor(phase: CyclePhase, theme: "dark" | "light"): string {
+export function getPhaseColor(phase: CyclePhase, theme: "dark" = "dark"): string {
   const accent = getAccentColors(theme);
   switch (phase) {
     case "menstrual": return accent.rose;
@@ -63,7 +63,7 @@ export function getPhaseIcon(phase: CyclePhase): string {
   }
 }
 
-export function getPhaseColorBg(phase: CyclePhase, theme: "dark" | "light"): string {
+export function getPhaseColorBg(phase: CyclePhase, theme: "dark" = "dark"): string {
   const accent = getAccentColors(theme);
   switch (phase) {
     case "menstrual": return accent.roseBg;
@@ -132,7 +132,7 @@ export function calculateCycleInfo(
   entries: PeriodLogEntry[],
   settings: PeriodSettings,
   today: Date,
-  theme: "dark" | "light",
+  theme: "dark" = "dark",
 ): CycleInfo {
   const periodStarts = findPeriodStarts(entries);
   const autoCycleLength = calculateMedianCycleLength(periodStarts);

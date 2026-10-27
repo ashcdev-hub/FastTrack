@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text } from "react-native";
 import Svg, { Circle, Line, Text as SvgText } from "react-native-svg";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import type { FastCheckIn } from "@/lib/types";
 import { GlassPanel } from "@/components/GlassPanel";
 
@@ -11,20 +11,19 @@ type MoodChartProps = {
 };
 
 const MOOD_LABELS = ["", "1", "2", "3", "4", "5"];
-const MOOD_COLORS: Record<number, string> = {
-  1: ACCENT.rose,
-  2: ACCENT.coral,
-  3: ACCENT.amber,
-  4: ACCENT.lime,
-  5: ACCENT.cyan,
-};
+
 
 export function MoodChart({ checkIns }: MoodChartProps) {
   const { theme } = useThemeStore();
   const c = getThemeColors(theme);
   const accent = getAccentColors(theme);
-// accent defined below
-// accent defined below
+  const moodColors: Record<number, string> = {
+    1: accent.rose,
+    2: accent.coral,
+    3: accent.amber,
+    4: accent.lime,
+    5: accent.cyan,
+  };
   const [containerWidth, setContainerWidth] = useState(320);
 
   if (checkIns.length <= 2) return null;
@@ -42,8 +41,8 @@ export function MoodChart({ checkIns }: MoodChartProps) {
     time: new Date(ch.created_at),
   }));
 
-  const gridColor = theme === "dark" ? "rgba(240,237,232,0.05)" : "rgba(26,24,22,0.05)";
-  const labelColor = theme === "dark" ? "rgba(240,237,232,0.25)" : "rgba(26,24,22,0.25)";
+  const gridColor = "rgba(240,237,232,0.05)";
+  const labelColor = "rgba(240,237,232,0.25)";
   const dotStroke = c.bg;
 
   const avgMood = checkIns.reduce((sum, ch) => sum + ch.mood, 0) / checkIns.length;
@@ -101,7 +100,7 @@ export function MoodChart({ checkIns }: MoodChartProps) {
 
           {points.slice(0, -1).map((p, i) => {
             const next = points[i + 1];
-            const segmentColor = blendColors(MOOD_COLORS[p.mood], MOOD_COLORS[next.mood]);
+            const segmentColor = blendColors(moodColors[p.mood], moodColors[next.mood]);
             return (
               <Line
                 key={`seg-${i}`}
@@ -122,7 +121,7 @@ export function MoodChart({ checkIns }: MoodChartProps) {
               cx={p.x}
               cy={p.y}
               r={5}
-              fill={MOOD_COLORS[p.mood] ?? c.text}
+              fill={moodColors[p.mood] ?? c.text}
               stroke={dotStroke}
               strokeWidth={2}
             />

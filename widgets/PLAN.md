@@ -1,6 +1,6 @@
-# Home Screen Widgets — Implementation Plan
+# Home Screen Widgets: Implementation Plan
 
-> **Status**: Deferred — blocked on Expo SDK upgrade (54→56) for iOS (`expo-widgets` requires SDK 56+), and Apple Developer Program for App Groups (restricted entitlement on free Personal Team). Android is feasible today but deferred alongside iOS for platform parity.
+> **Status**: Deferred, blocked on Expo SDK upgrade (54→56) for iOS (`expo-widgets` requires SDK 56+), and Apple Developer Program for App Groups (restricted entitlement on free Personal Team). Android is feasible today but deferred alongside iOS for platform parity.
 
 ---
 
@@ -53,7 +53,7 @@ fast.tsx / index.tsx             useWidgetSync hook           Widget
 
 ## Shared Storage Schema
 
-### iOS — App Groups UserDefaults
+### iOS: App Groups UserDefaults
 
 `UserDefaults(suiteName: "group.com.ashcdev2.fasttrack")` at key `"fasting_widget"`:
 
@@ -71,9 +71,9 @@ fast.tsx / index.tsx             useWidgetSync hook           Widget
 }
 ```
 
-### Android — AsyncStorage
+### Android: AsyncStorage
 
-Same JSON blob at `@fasttrack_widget_fasting` key in app's AsyncStorage directory. Android widgets share the app's storage context — no App Group equivalent needed.
+Same JSON blob at `@fasttrack_widget_fasting` key in app's AsyncStorage directory. Android widgets share the app's storage context, no App Group equivalent needed.
 
 ---
 
@@ -115,9 +115,9 @@ WidgetKit cannot maintain second-level accuracy. Instead:
 
 | Package | Platform | SDK 54 Compatible? | Notes |
 |---------|----------|-------------------|-------|
-| `expo-widgets` | iOS | **No** — requires SDK 56 | Blocked until SDK upgrade |
-| `@expo/ui` | iOS | **No** — bundled with expo-widgets | Required for SwiftUI-like widget components |
-| `react-native-android-widget` | Android | **Yes** — 0.20.x compatible | Requires `'use no memo'` directive for React 19 |
+| `expo-widgets` | iOS | **No**: requires SDK 56 | Blocked until SDK upgrade |
+| `@expo/ui` | iOS | **No**: bundled with expo-widgets | Required for SwiftUI-like widget components |
+| `react-native-android-widget` | Android | **Yes**: 0.20.x compatible | Requires `'use no memo'` directive for React 19 |
 
 ---
 
@@ -125,8 +125,8 @@ WidgetKit cannot maintain second-level accuracy. Instead:
 
 | Blocker | Platform | Resolution |
 |---------|----------|------------|
-| **SDK 54 → 56 required** | iOS | `expo-widgets` needs at least SDK 55 (alpha) / SDK 56 (stable). Breaking: React Native 0.81→0.83+, NativeWind, Metro config. Can't test widgets in Expo Go — must use dev build. |
-| **App Groups entitlement** | iOS | Required for widget↔app data sharing. Restricted entitlement — may not provision on free Personal Team signing. Requires Apple Developer Program ($99/yr) or verification that Personal Team suffices. |
+| **SDK 54 → 56 required** | iOS | `expo-widgets` needs at least SDK 55 (alpha) / SDK 56 (stable). Breaking: React Native 0.81→0.83+, NativeWind, Metro config. Can't test widgets in Expo Go: must use dev build. |
+| **App Groups entitlement** | iOS | Required for widget↔app data sharing. Restricted entitlement: may not provision on free Personal Team signing. Requires Apple Developer Program ($99/yr) or verification that Personal Team suffices. |
 | **Dev build only** | Both | Widgets never work in Expo Go. Must use `npx expo prebuild` + `npx expo run:ios --device`. Main app still testable in Expo Go without the widget. |
 
 ---
@@ -137,12 +137,12 @@ WidgetKit cannot maintain second-level accuracy. Instead:
 - [ ] Upgrade Expo SDK 54 → 56 (if App Groups verified working)
 - [ ] Install `expo-widgets` + `@expo/ui` (iOS)
 - [ ] Install `react-native-android-widget` (Android)
-- [ ] Build `lib/widget-data.ts` — shared serialization layer
-- [ ] Build `hooks/useWidgetSync.ts` — app-side sync hook
-- [ ] Build `widgets/FastingWidget.tsx` — iOS layouts
-- [ ] Build `widgets/index.ts` — iOS WidgetBundle
-- [ ] Build `widgets/android/FastingWidget.android.tsx` — Android layouts
-- [ ] Build `widgets/android/task-handler.ts` — Android handler
+- [ ] Build `lib/widget-data.ts`, shared serialization layer
+- [ ] Build `hooks/useWidgetSync.ts`, app-side sync hook
+- [ ] Build `widgets/FastingWidget.tsx`, iOS layouts
+- [ ] Build `widgets/index.ts`, iOS WidgetBundle
+- [ ] Build `widgets/android/FastingWidget.android.tsx`, Android layouts
+- [ ] Build `widgets/android/task-handler.ts`, Android handler
 - [ ] Wire `app/(tabs)/fast.tsx` to sync on ticks + mutations
 - [ ] Wire `app/_layout.tsx` to mount provider
 - [ ] Update `app.json` with plugin configs

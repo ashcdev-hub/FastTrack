@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Animated, Text, Platform } from "react-native";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { Animated, Platform, StyleSheet, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useThemeStore } from "@/lib/theme-store";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import type { ToastType } from "@/hooks/useToast";
 
 type ToastProps = {
@@ -30,8 +32,9 @@ export function Toast({ visible, message, type }: ToastProps) {
 
   if (!rendered) return null;
 
-  const bgColor = type === "success" ? accent.lime : ACCENT.rose;
-  const textColor = type === "success" ? c.textOnAccent : c.textOnDark;
+  const isSuccess = type === "success";
+  const iconColor = isSuccess ? accent.lime : accent.rose;
+  const borderColor = isSuccess ? accent.limeBorder : accent.roseBorder;
 
   return (
     <Animated.View
@@ -48,22 +51,24 @@ export function Toast({ visible, message, type }: ToastProps) {
         width: "90%",
       }}
     >
-      <Text
-        style={{
-          backgroundColor: bgColor,
-          color: textColor,
-          textAlign: "center",
-          paddingVertical: 12,
-          paddingHorizontal: 16,
-          borderRadius: 12,
-          fontSize: 14,
-          fontFamily: "Inter_700Bold",
-          overflow: "hidden",
-          ...(Platform.OS === "web" ? { boxShadow: "0 4px 12px rgba(0,0,0,0.25)" } : {}),
-        }}
+      <View
+        style={[
+          {
+            borderRadius: 18,
+            borderWidth: 1,
+            borderColor,
+            backgroundColor: Platform.OS === "web" ? "transparent" : c.sheetBg,
+            overflow: "hidden",
+          },
+          { shadowColor: "#000000", shadowOpacity: 0.4, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 10 },
+        ]}
       >
-        {message}
-      </Text>
+        <GlassBackdrop />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 12, paddingHorizontal: 16 }}>
+          <MaterialCommunityIcons name={isSuccess ? "check-circle" : "alert-circle"} size={18} color={iconColor} />
+          <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 14, flexShrink: 1 }}>{message}</Text>
+        </View>
+      </View>
     </Animated.View>
   );
 }

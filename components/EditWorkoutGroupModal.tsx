@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
@@ -99,13 +100,9 @@ export function EditWorkoutGroupModal({
   const sortedCategories = categoryOrder.filter((cat) => categorized[cat]);
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable
-          onStartShouldSetResponder={() => true}
-          className="rounded-t-3xl p-6"
-          style={{ backgroundColor: c.elevated, maxHeight: "85%" }}
-        >
+        <GlassSheet className="p-6" style={{ maxHeight: "85%" }}>
           {/* Header */}
           <View className="flex-row justify-between items-center mb-4">
             <Pressable onPress={onClose}>
@@ -286,7 +283,7 @@ export function EditWorkoutGroupModal({
               {saving ? "Saving..." : group ? "Save Changes" : "Create Group"}
             </Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

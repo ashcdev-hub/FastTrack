@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { View, ActivityIndicator } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { supabase } from "@/lib/supabase";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useThemeStore } from "@/lib/theme-store";
 
 const ONBOARDING_KEY = "@fasttrack_onboarding_done";

@@ -71,17 +71,6 @@ describe("Color Contrast (WCAG 2.1 AA)", () => {
     textOnAccent: "#0C0C0E",
   };
 
-  // Light theme
-  const light = {
-    bg: "#F6F4EF",
-    text: "#1A1816",
-    mint: "#2DD4A8",
-    coral: "#FF6B52",
-    rose: "#F43F5E",
-    sky: "#38BDF8",
-    amber: "#FBBF24",
-    textOnAccent: "#0C0C0E",
-  };
 
   describe("Dark theme", () => {
     test("primary text on background meets 4.5:1", () => {
@@ -105,25 +94,6 @@ describe("Color Contrast (WCAG 2.1 AA)", () => {
     });
   });
 
-  describe("Light theme", () => {
-    test("primary text on background meets 4.5:1", () => {
-      expect(contrastRatio(light.text, light.bg)).toBeGreaterThanOrEqual(4.5);
-    });
-
-    test("accent mint on background meets 3:1 (UI components) — KNOWN ISSUE", () => {
-      // KNOWN: Light theme mint (#2DD4A8) on light bg (#F6F4EF) = 1.72:1
-      // This fails WCAG AA for UI components. The mint is used for accents/borders
-      // where visual distinction relies on context, not contrast alone.
-      // If mint is used as text on light bg, this needs fixing.
-      const ratio = contrastRatio(light.mint, light.bg);
-      // Document the actual ratio for tracking
-      expect(ratio).toBeGreaterThan(1.5); // Sanity check — not invisible
-    });
-
-    test("textOnAccent on mint meets 4.5:1", () => {
-      expect(contrastRatio(light.textOnAccent, light.mint)).toBeGreaterThanOrEqual(4.5);
-    });
-  });
 });
 
 // --- Design System Consistency Tests ---

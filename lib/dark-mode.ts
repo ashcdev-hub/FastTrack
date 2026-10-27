@@ -1,14 +1,10 @@
 import { Platform } from "react-native";
+import { getThemeColors } from "./theme-colors";
 
-export function applyTheme(theme: "dark" | "light") {
+export function applyTheme() {
   if (Platform.OS !== "web") return;
 
   const root = document.documentElement;
-  if (theme === "dark") {
-    root.classList.add("dark");
-  } else {
-    root.classList.remove("dark");
-  }
-
-  root.style.backgroundColor = theme === "dark" ? "#131313" : "#F5F3F0";
+  root.classList.add("dark");
+  root.style.backgroundColor = getThemeColors().bg;
 }

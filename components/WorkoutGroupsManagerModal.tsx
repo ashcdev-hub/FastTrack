@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, ScrollView, Modal, ActivityIndicator } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useWorkoutGroups } from "@/hooks/useWorkoutGroups";
 import { useWorkoutGoals } from "@/hooks/useWorkoutGoals";
 import { EditWorkoutGroupModal } from "@/components/EditWorkoutGroupModal";
@@ -64,9 +65,9 @@ export function WorkoutGroupsManagerModal({
 
   return (
     <>
-      <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated, maxHeight: "85%" }}>
+          <GlassSheet className="p-6" style={{ maxHeight: "85%" }}>
             <View className="flex-row justify-between items-center mb-4">
               <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20 }}>Workout Groups</Text>
               <Pressable onPress={handleAdd}>
@@ -116,7 +117,7 @@ export function WorkoutGroupsManagerModal({
             <Pressable onPress={onClose} className="py-3.5 items-center mt-4 rounded-xl" style={{ backgroundColor: c.buttonBg }}>
               <Text style={{ color: c.text, fontFamily: "Inter_400Regular", fontSize: 15 }}>Close</Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
@@ -130,12 +131,12 @@ export function WorkoutGroupsManagerModal({
       />
 
       {/* Delete Confirmation Modal */}
-      <Modal visible={!!showDeleteConfirm} transparent animationType="slide" onRequestClose={() => setShowDeleteConfirm(null)}>
+      <Modal visible={!!showDeleteConfirm} transparent animationType="fade" onRequestClose={() => setShowDeleteConfirm(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowDeleteConfirm(null)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <View className="items-center mb-6">
-              <View className="rounded-full items-center justify-center mb-4" style={{ width: 56, height: 56, backgroundColor: ACCENT.roseBg }}>
-                <MaterialCommunityIcons name="delete-outline" size={28} color={ACCENT.rose} />
+              <View className="rounded-full items-center justify-center mb-4" style={{ width: 56, height: 56, backgroundColor: accent.roseBg }}>
+                <MaterialCommunityIcons name="delete-outline" size={28} color={accent.rose} />
               </View>
               <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 18, marginBottom: 4 }}>
                 Delete "{showDeleteConfirm?.name}"?
@@ -144,13 +145,13 @@ export function WorkoutGroupsManagerModal({
                 All exercises will stay available — they just won't be grouped.
               </Text>
             </View>
-            <Pressable onPress={handleDelete} className="py-3.5 items-center mb-3 rounded-xl" style={{ backgroundColor: ACCENT.rose }}>
+            <Pressable onPress={handleDelete} className="py-3.5 items-center mb-3 rounded-xl" style={{ backgroundColor: accent.rose }}>
               <Text style={{ color: c.textOnDark, fontFamily: "Inter_700Bold", fontSize: 16 }}>Delete</Text>
             </Pressable>
             <Pressable onPress={() => setShowDeleteConfirm(null)} className="py-3 items-center rounded-xl" style={{ backgroundColor: c.buttonBg }}>
               <Text style={{ color: c.text, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </>

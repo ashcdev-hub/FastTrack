@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import type { PeriodLogEntry } from "@/lib/types";
 
 type PeriodLogModalProps = {
@@ -150,9 +151,9 @@ export function PeriodLogModal({ visible, dateStr, entry, predictedFertile, pred
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl" style={{ backgroundColor: c.elevated, maxHeight: "85%" }}>
+        <GlassSheet style={{ maxHeight: "85%" }}>
           <ScrollView className="p-6" keyboardShouldPersistTaps="handled">
             <View className="flex-row justify-between items-center mb-5">
               <Pressable onPress={onClose}>
@@ -187,9 +188,9 @@ export function PeriodLogModal({ visible, dateStr, entry, predictedFertile, pred
                     <Pressable
                       onPress={handleEndPeriod}
                       className="py-1.5 px-3 rounded-lg"
-                      style={{ backgroundColor: ACCENT.roseBg }}
+                      style={{ backgroundColor: accent.roseBg }}
                     >
-                      <Text style={{ color: ACCENT.rose, fontFamily: "Inter_700Bold", fontSize: 12 }}>End Period</Text>
+                      <Text style={{ color: accent.rose, fontFamily: "Inter_700Bold", fontSize: 12 }}>End Period</Text>
                     </Pressable>
                     <Pressable
                       onPress={handleDelete}
@@ -329,8 +330,8 @@ export function PeriodLogModal({ visible, dateStr, entry, predictedFertile, pred
                   maxLength={280}
                 />
 
-                <Pressable onPress={() => setShowDelete(true)} className="w-full py-3 rounded-xl items-center mb-3" style={{ backgroundColor: ACCENT.roseBg, borderWidth: 1, borderColor: ACCENT.roseBorder }}>
-                  <Text style={{ color: ACCENT.rose, fontFamily: "Inter_700Bold", fontSize: 13 }}>Delete All Data</Text>
+                <Pressable onPress={() => setShowDelete(true)} className="w-full py-3 rounded-xl items-center mb-3" style={{ backgroundColor: accent.roseBg, borderWidth: 1, borderColor: accent.roseBorder }}>
+                  <Text style={{ color: accent.rose, fontFamily: "Inter_700Bold", fontSize: 13 }}>Delete All Data</Text>
                 </Pressable>
               </>
             ) : (
@@ -354,21 +355,21 @@ export function PeriodLogModal({ visible, dateStr, entry, predictedFertile, pred
 
           {showDelete && (
             <View className="px-6 pb-6">
-              <View className="rounded-xl p-4 mb-3" style={{ backgroundColor: ACCENT.roseBg, borderWidth: 1, borderColor: ACCENT.roseBorder }}>
-                <Text style={{ color: ACCENT.rose, fontFamily: "Inter_700Bold", fontSize: 14, marginBottom: 4 }}>Clear all data for this day?</Text>
+              <View className="rounded-xl p-4 mb-3" style={{ backgroundColor: accent.roseBg, borderWidth: 1, borderColor: accent.roseBorder }}>
+                <Text style={{ color: accent.rose, fontFamily: "Inter_700Bold", fontSize: 14, marginBottom: 4 }}>Clear all data for this day?</Text>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 12 }}>This will remove all logged symptoms for {formattedDate}.</Text>
               </View>
               <View className="flex-row gap-3">
                 <Pressable onPress={() => setShowDelete(false)} className="flex-1 py-3 rounded-xl items-center" style={{ backgroundColor: c.buttonBg }}>
                   <Text style={{ color: c.text, fontFamily: "Inter_700Bold" }}>Keep</Text>
                 </Pressable>
-                <Pressable onPress={handleDelete} className="flex-1 py-3 rounded-xl items-center" style={{ backgroundColor: ACCENT.rose }}>
+                <Pressable onPress={handleDelete} className="flex-1 py-3 rounded-xl items-center" style={{ backgroundColor: accent.rose }}>
                   <Text style={{ color: "#FFFFFF", fontFamily: "Inter_700Bold" }}>Clear</Text>
                 </Pressable>
               </View>
             </View>
           )}
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

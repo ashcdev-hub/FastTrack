@@ -1,4 +1,4 @@
-type Theme = "dark" | "light";
+type Theme = "dark";
 
 const DARK = {
   bg: "#131313",
@@ -18,40 +18,17 @@ const DARK = {
   buttonBg: "rgba(255,255,255,0.08)",
   divider: "rgba(255,255,255,0.07)",
   tabBarBg: "rgba(19,19,19,0.8)",
+  sheetBg: "rgba(28,28,30,0.55)",
+  sheetBorder: "rgba(255,255,255,0.16)",
   tabBarBorder: "rgba(53,53,52,0.2)",
   tabBarInactive: "rgba(229,226,225,0.3)",
   placeholder: "rgba(196,201,172,0.5)",
-  overlay: "rgba(0,0,0,0.5)",
+  overlay: "rgba(0,0,0,0.38)",
   progressTrack: "rgba(255,255,255,0.08)",
 } as const;
 
-const LIGHT = {
-  bg: "#F5F3F0",
-  surface: "#FFFFFF",
-  elevated: "#F0EDE8",
-  text: "#1A1714",
-  textSecondary: "#5A5650",
-  textMuted: "#7A766F",
-  textFaint: "#A09A92",
-  textOnAccent: "#FFFFFF",
-  textOnDark: "#FFFFFF",
-  cardBg: "#FFFFFF",
-  cardBgAlt: "#FAF8F5",
-  cardBorder: "rgba(0,0,0,0.08)",
-  inputBg: "#FAF8F5",
-  inputBorder: "rgba(0,0,0,0.12)",
-  buttonBg: "#F0EDE8",
-  divider: "rgba(0,0,0,0.08)",
-  tabBarBg: "#F5F3F0",
-  tabBarBorder: "rgba(0,0,0,0.08)",
-  tabBarInactive: "#8A857E",
-  placeholder: "#A09A92",
-  overlay: "rgba(0,0,0,0.4)",
-  progressTrack: "rgba(0,0,0,0.08)",
-} as const;
-
-export function getThemeColors(theme: Theme) {
-  return theme === "dark" ? { ...DARK } : { ...LIGHT };
+export function getThemeColors(_theme: Theme = "dark") {
+  return { ...DARK };
 }
 
 const DARK_ACCENT = {
@@ -110,33 +87,12 @@ export type AccentColors = {
 
 export const ACCENT: AccentColors = DARK_ACCENT;
 
-export function getAccentColors(theme: Theme): AccentColors {
-  if (theme === "light") {
-    return {
-      ...DARK_ACCENT,
-      lime: "#3F8B3D",
-      limeBg: "rgba(63,139,61,0.12)",
-      limeBorder: "rgba(63,139,61,0.3)",
-      cyan: "#0891B2",
-      cyanBg: "rgba(8,145,178,0.10)",
-      cyanBorder: "rgba(8,145,178,0.3)",
-      coral: "#E04A35",
-      coralLight: "#FF8A75",
-      coralBg: "rgba(224,74,53,0.12)",
-      coralBorder: "rgba(224,74,53,0.3)",
-      amber: "#D97706",
-      amberBg: "rgba(217,119,6,0.10)",
-      amberBorder: "rgba(217,119,6,0.3)",
-      rose: "#C62828",
-      roseBg: "rgba(198,40,40,0.12)",
-      roseBorder: "rgba(198,40,40,0.3)",
-    };
-  }
+export function getAccentColors(_theme: Theme = "dark"): AccentColors {
   return { ...DARK_ACCENT };
 }
 
-export function getMealColors(theme: Theme): Record<string, string> {
-  const accent = getAccentColors(theme);
+export function getMealColors(_theme: Theme = "dark"): Record<string, string> {
+  const accent = getAccentColors();
   return {
     breakfast: accent.coral,
     lunch: accent.lime,

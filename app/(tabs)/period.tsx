@@ -1,13 +1,16 @@
 import React, { useState, useRef, useMemo } from "react";
 import { Pressable, View, Text, ScrollView, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "@/hooks/useAuth";
 import { usePeriodLog } from "@/hooks/usePeriodLog";
 import { useCycleTracker } from "@/hooks/useCycleTracker";
 import { usePeriodSettings } from "@/hooks/usePeriodSettings";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { CyclePhaseBadge } from "@/components/CyclePhaseBadge";
 import { GlassPanel } from "@/components/GlassPanel";
 import { CycleWheel } from "@/components/CycleWheel";
@@ -43,6 +46,7 @@ export default function PeriodScreen() {
   const accent = getAccentColors(theme);
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
 
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDateStr, setLogDateStr] = useState("");
@@ -102,9 +106,11 @@ export default function PeriodScreen() {
       <AmbientBackground />
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85, paddingHorizontal: 20, paddingTop: 24 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM, paddingHorizontal: 20, paddingTop: 24 }}
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row justify-between items-center mb-section-gap">
@@ -183,7 +189,7 @@ export default function PeriodScreen() {
             Predictions improve the more you log. Period data is private and stored on-device with optional cloud sync. Never shared.
           </Text>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       <PeriodLogModal
         visible={showLogModal}

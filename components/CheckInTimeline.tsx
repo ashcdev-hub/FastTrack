@@ -3,15 +3,15 @@ import { View, Text } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { format } from "date-fns";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import type { FastCheckIn } from "@/lib/types";
 
-const MOODS: Record<number, { label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap; color: string }> = {
-  1: { label: "Terrible", icon: "emoticon-sad-outline", color: ACCENT.rose },
-  2: { label: "Bad", icon: "emoticon-sad-outline", color: ACCENT.coral },
-  3: { label: "Okay", icon: "emoticon-neutral-outline", color: ACCENT.amber },
-  4: { label: "Good", icon: "emoticon-happy-outline", color: ACCENT.lime },
-  5: { label: "Great", icon: "emoticon-excited-outline", color: ACCENT.cyan },
+const MOODS: Record<number, { label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap; tone: "rose" | "coral" | "amber" | "lime" | "cyan" }> = {
+  1: { label: "Terrible", icon: "emoticon-sad-outline", tone: "rose" },
+  2: { label: "Bad", icon: "emoticon-sad-outline", tone: "coral" },
+  3: { label: "Okay", icon: "emoticon-neutral-outline", tone: "amber" },
+  4: { label: "Good", icon: "emoticon-happy-outline", tone: "lime" },
+  5: { label: "Great", icon: "emoticon-excited-outline", tone: "cyan" },
 };
 
 type CheckInTimelineProps = {
@@ -22,14 +22,13 @@ export function CheckInTimeline({ checkIns }: CheckInTimelineProps) {
   const { theme } = useThemeStore();
   const tc = getThemeColors(theme);
   const accent = getAccentColors(theme);
-// accent defined below
-// accent defined below
   if (checkIns.length === 0) return null;
 
   return (
     <View className="mb-4">
       {checkIns.map((checkIn, i) => {
         const mood = MOODS[checkIn.mood] ?? MOODS[3];
+        const moodColor = accent[mood.tone];
         const time = new Date(checkIn.created_at);
         const isLast = i === checkIns.length - 1;
 
@@ -40,7 +39,7 @@ export function CheckInTimeline({ checkIns }: CheckInTimelineProps) {
                 <MaterialCommunityIcons
                   name={mood.icon}
                   size={18}
-                  color={mood.color}
+                  color={moodColor}
                 />
               </View>
               {!isLast && (
@@ -51,7 +50,7 @@ export function CheckInTimeline({ checkIns }: CheckInTimelineProps) {
             <View className="flex-1 pb-4">
               <View className="flex-row items-center mb-1">
                 <Text style={{ color: tc.textSecondary, fontFamily: "Inter_400Regular" }} className="text-xs">
-                  {format(time, "h:mm a")}  ·  <Text style={{ color: mood.color }}>{mood.label}</Text>
+                  {format(time, "h:mm a")}  ·  <Text style={{ color: moodColor }}>{mood.label}</Text>
                 </Text>
               </View>
               {checkIn.note && (

@@ -1,22 +1,22 @@
-# Workout Groups — Implementation Plan
+# Workout Groups: Implementation Plan
 
-> **Status**: Planned — not started. Medium effort (~695 lines across 12 files).
+> **Status**: Planned, not started. Medium effort (~695 lines across 12 files).
 
 ---
 
 ## Feature Summary
 
-Add the ability to organize exercises into named groups on the Workouts tab. Groups act as **custom filters** — an exercise can belong to multiple groups or none. Selecting a group shows only its exercises, and per-group reordering, remove, calendar/trends filtering all follow the selected group context.
+Add the ability to organize exercises into named groups on the Workouts tab. Groups act as **custom filters**, an exercise can belong to multiple groups or none. Selecting a group shows only its exercises, and per-group reordering, remove, calendar/trends filtering all follow the selected group context.
 
 ### Design principles followed
 
-- **Chip row selector** — horizontal ScrollView with pill chips (active = lime bg), matching ScheduleSelector + MealTypeSelector patterns
-- **Bottom-sheet modals** — standard `animationType="slide"` + backdrop `Pressable` + `onStartShouldSetResponder`
-- **Delete confirmation** — separate bottom-sheet with rose icon, name, full-width danger button (`ACCENT.rose`)
-- **Section headings** — Space Grotesk 700, 12px, uppercase, +0.1em letter-spacing
-- **GlassPanel** — existing component, no new card containers needed
-- **`withOfflineFallback()`** — all mutations wrapped (same as My Meals)
-- **Theme-aware** — no hardcoded colors
+- **Chip row selector**: horizontal ScrollView with pill chips (active = lime bg), matching ScheduleSelector + MealTypeSelector patterns
+- **Bottom-sheet modals**: standard `animationType="slide"` + backdrop `Pressable` + `onStartShouldSetResponder`
+- **Delete confirmation**: separate bottom-sheet with rose icon, name, full-width danger button (`ACCENT.rose`)
+- **Section headings**: Space Grotesk 700, 12px, uppercase, +0.1em letter-spacing
+- **GlassPanel**: existing component, no new card containers needed
+- **`withOfflineFallback()`**: all mutations wrapped (same as My Meals)
+- **Theme-aware**: no hardcoded colors
 
 ---
 
@@ -48,7 +48,7 @@ CREATE INDEX idx_workout_groups_user_id ON workout_groups(user_id);
 CREATE INDEX idx_workout_group_exercises_group_id ON workout_group_exercises(group_id);
 CREATE INDEX idx_workout_group_exercises_goal_id ON workout_group_exercises(goal_id);
 
--- RLS — workout_groups (direct user_id check)
+-- RLS: workout_groups (direct user_id check)
 ALTER TABLE workout_groups ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Users can view their own workout groups"
   ON workout_groups FOR SELECT USING (auth.uid() = user_id);
@@ -59,7 +59,7 @@ CREATE POLICY "Users can update their own workout groups"
 CREATE POLICY "Users can delete their own workout groups"
   ON workout_groups FOR DELETE USING (auth.uid() = user_id);
 
--- RLS — workout_group_exercises (EXISTS subquery, matching my_meal_items pattern)
+-- RLS: workout_group_exercises (EXISTS subquery, matching my_meal_items pattern)
 ALTER TABLE workout_group_exercises ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Users can view their own workout group exercises"
   ON workout_group_exercises FOR SELECT USING (
@@ -224,11 +224,11 @@ type WorkoutGroupsManagerModalProps = {
 5. **Delete confirmation**: Separate bottom-sheet modal:
    - Rose icon circle
    - "Delete [Group Name]?" (Inter 700 18px)
-   - "All exercises will stay available — they just won't be grouped." (Inter 400 13px, muted)
+   - "All exercises will stay available, they just won't be grouped." (Inter 400 13px, muted)
    - Danger button: "Delete" (`ACCENT.rose` bg, `c.textOnDark` text)
    - Cancel button: secondary style (`c.buttonBg`)
 
-### `ExercisePanel.tsx` — modifications (~15 lines added)
+### `ExercisePanel.tsx`: modifications (~15 lines added)
 
 New optional prop:
 ```typescript
@@ -238,7 +238,7 @@ onRemoveFromGroup?: () => void;
 When `onRemoveFromGroup` is provided (group context):
 - "Remove" button calls `onRemoveFromGroup` instead of `onToggleEnabled(goal.id, false)`
 - Confirmation modal text: "Remove [exercise_type] from this group?" (vs "Remove this exercise?")
-- Up/down arrows still work the same — callbacks are wired by the workouts screen
+- Up/down arrows still work the same, callbacks are wired by the workouts screen
 
 When `onRemoveFromGroup` is NOT provided ("All" context):
 - Existing behavior unchanged
@@ -271,7 +271,7 @@ Rendered below the "SESSION ACTIVE / Daily Burn" header, above the exercise list
 ```tsx
 <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-section-gap">
   <View className="flex-row gap-2">
-    {/* "All" chip — always first */}
+    {/* "All" chip: always first */}
     <Pressable
       onPress={() => setSelectedGroupId("all")}
       className="py-3 px-4 rounded-xl"
@@ -426,7 +426,7 @@ const [showGroupManager, setShowGroupManager] = useState(false);
 | `EditGoalModal.tsx` | Operates on a single goal's daily_goal |
 | `WorkoutIcon.tsx` | Unchanged |
 | `GlassPanel.tsx` | Unchanged |
-| `ExercisePanel.tsx` (reordering) | Up/down callbacks work identically — the workouts screen wires them differently per context |
+| `ExercisePanel.tsx` (reordering) | Up/down callbacks work identically: the workouts screen wires them differently per context |
 | Home tab workout panel | Always shows all enabled exercises regardless of groups |
 
 ---
@@ -451,9 +451,9 @@ const [showGroupManager, setShowGroupManager] = useState(false);
 
 1. **Migration**: Create `20250715000016_workout_groups.sql` and run `supabase db push`
 2. **Types & constants**: Add `WorkoutGroup` type, extract `EXERCISE_CATEGORIES` to `exercise-icons.ts`
-3. **Hook**: `useWorkoutGroups.ts` — query + 5 mutations
+3. **Hook**: `useWorkoutGroups.ts`, query + 5 mutations
 4. **Components**: `EditWorkoutGroupModal.tsx` → `WorkoutGroupsManagerModal.tsx`
-5. **Screen integration**: Modify `workouts.tsx` — chip row, filtering, context wiring
+5. **Screen integration**: Modify `workouts.tsx`, chip row, filtering, context wiring
 6. **Calendar/trends filtering**: Pass filtered data to existing chart components
 7. **ExercisePanel**: Add `onRemoveFromGroup` prop + conditional UI
 8. **Typecheck**: `npx tsc --noEmit`

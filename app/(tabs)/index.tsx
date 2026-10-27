@@ -1,6 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Image, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,7 +28,7 @@ import { WeightChart } from "@/components/WeightChart";
 import { WeightTracker } from "@/components/WeightTracker";
 import { supabase } from "@/lib/supabase";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { DEFAULT_UNITS } from "@/lib/units";
 import { format, addHours } from "date-fns";
 import { router } from "expo-router";
@@ -103,11 +107,13 @@ export default function HomeScreen() {
     }
   }, [totalMl, goals.waterGoalMl, hydrationGoalKey]);
 
+  const macroBarColors = { protein: "#b6c9d8", carbs: "#9cf0ff", fat: "#ffb4ab" };
+
   const macros = [
     { label: "Calories", current: totals.calories, goal: goals.dailyCalories, unit: "kcal", barColor: accent.lime },
-    { label: "Protein", current: totals.protein_g, goal: goals.dailyProtein, unit: "g", barColor: "#b6c9d8" },
-    { label: "Carbs", current: totals.carbs_g, goal: goals.dailyCarbs, unit: "g", barColor: "#9cf0ff" },
-    { label: "Fat", current: totals.fat_g, goal: goals.dailyFat, unit: "g", barColor: "#ffb4ab" },
+    { label: "Protein", current: totals.protein_g, goal: goals.dailyProtein, unit: "g", barColor: macroBarColors.protein },
+    { label: "Carbs", current: totals.carbs_g, goal: goals.dailyCarbs, unit: "g", barColor: macroBarColors.carbs },
+    { label: "Fat", current: totals.fat_g, goal: goals.dailyFat, unit: "g", barColor: macroBarColors.fat },
   ];
 
   const coachContext = {
@@ -149,15 +155,18 @@ export default function HomeScreen() {
   };
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: c.bg }}>
       <AmbientBackground />
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM }}
         showsVerticalScrollIndicator={false}
       >
         <View style={{ paddingHorizontal: 20, paddingTop: 24, position: "relative" }}>
@@ -227,20 +236,14 @@ export default function HomeScreen() {
                     const total = todayTotals[goal.exercise_type];
                     const reps = total?.reps ?? 0;
                     const pct = Math.min(reps / goal.daily_goal, 1);
-                    const t = pct * 100;
                     let color: string;
+                    const t = pct * 100;
                     if (t <= 50) {
                       const f = t / 50;
-                      const r = Math.round(255 - (255 - 255) * f);
-                      const g = Math.round(59 + (214 - 59) * f);
-                      const b = Math.round(48 + (10 - 48) * f);
-                      color = `rgb(${r},${g},${b})`;
+                      color = `rgb(255,${Math.round(59 + 155 * f)},${Math.round(48 - 38 * f)})`;
                     } else {
                       const f = (t - 50) / 50;
-                      const r = Math.round(255 - (255 - 48) * f);
-                      const g = Math.round(214 - (214 - 209) * f);
-                      const b = Math.round(10 + (88 - 10) * f);
-                      color = `rgb(${r},${g},${b})`;
+                      color = `rgb(${Math.round(255 - 207 * f)},${Math.round(214 - 5 * f)},${Math.round(10 + 78 * f)})`;
                     }
                     return (
                       <View key={goal.id} className="flex-1 items-center">
@@ -449,14 +452,14 @@ export default function HomeScreen() {
           </View>
           </StaggerPanel>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* Hydration Goal Celebration */}
-      <Modal visible={showHydrationGoal} transparent animationType="slide" onRequestClose={() => setShowHydrationGoal(false)}>
+      <Modal visible={showHydrationGoal} transparent animationType="fade" onRequestClose={() => setShowHydrationGoal(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowHydrationGoal(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <View className="items-center mb-5">
-              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(0,218,243,0.15)", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
+              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: accent.cyanBg, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <MaterialCommunityIcons name="trophy" size={28} color={accent.cyan} />
               </View>
               <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 22 }}>Hydration Goal Reached!</Text>
@@ -495,7 +498,7 @@ export default function HomeScreen() {
             >
               <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold", fontSize: 16 }}>Done</Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </SafeAreaView>

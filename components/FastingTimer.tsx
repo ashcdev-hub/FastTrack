@@ -33,6 +33,7 @@ type FastingTimerProps = {
   eatWindowOpensAt?: Date | null;
   windowClosesAt?: Date | null;
   onEditStartTime?: () => void;
+  centerLabel?: string | null;
 };
 
 function formatScheduleDate(date: Date): string {
@@ -62,6 +63,7 @@ export function FastingTimer({
   eatWindowOpensAt,
   windowClosesAt,
   onEditStartTime,
+  centerLabel,
 }: FastingTimerProps) {
   const { theme } = useThemeStore();
   const c = getThemeColors(theme);
@@ -184,6 +186,11 @@ export function FastingTimer({
       <View className="absolute z-10 items-center" style={{ width: size * 0.76 }}>
         {status === "idle" ? (
           <>
+            {centerLabel ? (
+              <Text style={{ color: accent.lime, fontFamily: "SpaceGrotesk_700Bold", fontSize: 34, letterSpacing: -1, marginBottom: 10 }}>
+                {centerLabel}
+              </Text>
+            ) : null}
             <Text style={{ color: c.textMuted, fontFamily: "SpaceGrotesk_700Bold", fontSize: 12, letterSpacing: 1, marginBottom: 8 }}>
               READY TO FAST?
             </Text>

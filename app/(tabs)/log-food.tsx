@@ -1,6 +1,10 @@
 import React, { useState, useRef } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Image, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "@/hooks/useAuth";
 import { useFoodLog } from "@/hooks/useFoodLog";
@@ -16,7 +20,7 @@ import { ProgressRing } from "@/components/ProgressRing";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { FastTrackHeader } from "@/components/FastTrackHeader";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors, getMealColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors, getMealColors } from "@/lib/theme-colors";
 import { DEFAULT_UNITS } from "@/lib/units";
 
 const DEFAULT_QUICK_ADD = ["Boiled Egg", "Coffee", "Banana", "Greek Yogurt"];
@@ -58,15 +62,18 @@ export default function LogFoodScreen() {
   const mealTypes: ("breakfast" | "lunch" | "dinner" | "snack")[] = ["breakfast", "lunch", "dinner", "snack"];
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: c.bg }}>
       <AmbientBackground />
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85, paddingHorizontal: 20, paddingTop: 24 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM, paddingHorizontal: 20, paddingTop: 24 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Daily Macro Goal Summary */}
@@ -163,7 +170,7 @@ export default function LogFoodScreen() {
             })
           )}
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* Log Meal Bottom Sheet */}
       {user && (
@@ -202,8 +209,8 @@ export default function LogFoodScreen() {
 
       {/* Save as Meal Prompt */}
       <Modal visible={showSaveMealPrompt} transparent animationType="fade" onRequestClose={() => setShowSaveMealPrompt(false)}>
-        <Pressable className="flex-1 justify-center items-center" style={{ backgroundColor: "rgba(0,0,0,0.5)" }} onPress={() => setShowSaveMealPrompt(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-2xl p-6 w-80" style={{ backgroundColor: c.elevated }}>
+        <Pressable className="flex-1 justify-center items-center" style={{ backgroundColor: c.overlay }} onPress={() => setShowSaveMealPrompt(false)}>
+          <GlassSheet className="p-6 w-80" floating={false}>
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 18, marginBottom: 4 }}>Save as Meal</Text>
             <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 13, marginBottom: 16 }}>
               {saveMealPromptItems.length} {saveMealPromptItems.length === 1 ? "item" : "items"} will be saved as a reusable meal template.
@@ -230,7 +237,7 @@ export default function LogFoodScreen() {
                 <Text style={{ color: saveMealPromptName.trim() ? c.textOnAccent : c.textMuted, fontFamily: "Inter_700Bold", fontSize: 15 }}>Save</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </SafeAreaView>

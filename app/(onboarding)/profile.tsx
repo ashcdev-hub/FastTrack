@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { DEFAULT_UNITS, weightUnitLabel, heightUnitLabel, parseWeightInput, parseHeightInput, displayWeight, displayHeight } from "@/lib/units";
 import type { UnitPreferences } from "@/lib/units";
 

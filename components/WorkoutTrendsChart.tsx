@@ -79,9 +79,9 @@ export function WorkoutTrendsChart({ trends }: WorkoutTrendsChartProps) {
   if (sorted.length <= 1) return null;
 
   const lineColor = mode === "reps" ? accent.cyan : accent.lime;
-  const fillColor = theme === "dark" ? "rgba(45,212,168,0.15)" : "rgba(45,212,168,0.1)";
-  const gridColor = theme === "dark" ? "rgba(240,237,232,0.05)" : "rgba(26,24,22,0.05)";
-  const labelColor = theme === "dark" ? "rgba(240,237,232,0.25)" : "rgba(26,24,22,0.25)";
+  const fillColor = "rgba(45,212,168,0.15)";
+  const gridColor = "rgba(240,237,232,0.05)";
+  const labelColor = "rgba(240,237,232,0.25)";
   const dotStroke = c.bg;
 
   const gridLines = 4;

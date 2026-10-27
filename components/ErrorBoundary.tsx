@@ -3,7 +3,7 @@ import { View, Text, Pressable, ScrollView } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 
 function DefaultFallback({ error, onReset }: { error: Error | null; onReset: () => void }) {
   const { theme } = useThemeStore();
@@ -13,7 +13,7 @@ function DefaultFallback({ error, onReset }: { error: Error | null; onReset: () 
 
   return (
     <View className="flex-1 justify-center items-center px-6" style={{ backgroundColor: c.bg }}>
-      <MaterialCommunityIcons name="alert-circle-outline" size={64} color={ACCENT.rose} />
+      <MaterialCommunityIcons name="alert-circle-outline" size={64} color={accent.rose} />
       <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginTop: 16 }}>
         Something went wrong
       </Text>
@@ -54,7 +54,7 @@ function DefaultFallback({ error, onReset }: { error: Error | null; onReset: () 
               className="rounded-xl p-4"
               style={{ backgroundColor: c.cardBg, borderWidth: 1, borderColor: c.cardBorder }}
             >
-              <Text style={{ color: ACCENT.rose, fontFamily: "Inter_400Regular", fontSize: 12 }}>
+              <Text style={{ color: accent.rose, fontFamily: "Inter_400Regular", fontSize: 12 }}>
                 {error.message}
               </Text>
             </View>

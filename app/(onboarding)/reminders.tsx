@@ -7,7 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { cancelAllNotifications, scheduleDailyFastReminder, setupNotifications } from "@/lib/notifications";
 import { useFastingStore } from "@/store/useFastingStore";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { GlassPanel } from "@/components/GlassPanel";
 
 const ONBOARDING_KEY = "@fasttrack_onboarding_done";

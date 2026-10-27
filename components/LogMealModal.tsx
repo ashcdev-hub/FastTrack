@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Modal, ActivityIndicator } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { supabase } from "@/lib/supabase";
@@ -737,9 +738,9 @@ export function LogMealModal({ visible, onClose, userId, quickAddFoods, recentFo
       />
 
       {/* Date/Time Picker */}
-      <Modal visible={showDateTimePicker} transparent animationType="slide" onRequestClose={() => setShowDateTimePicker(false)}>
+      <Modal visible={showDateTimePicker} transparent animationType="fade" onRequestClose={() => setShowDateTimePicker(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowDateTimePicker(false)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setShowDateTimePicker(false)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -799,14 +800,14 @@ export function LogMealModal({ visible, onClose, userId, quickAddFoods, recentFo
             <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15, textAlign: "center" }}>
               {pickerDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
             </Text>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Photo Picker Modal */}
-      <Modal visible={showPhotoPicker} transparent animationType="slide" onRequestClose={() => setShowPhotoPicker(false)}>
+      <Modal visible={showPhotoPicker} transparent animationType="fade" onRequestClose={() => setShowPhotoPicker(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowPhotoPicker(false)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 16 }}>Add Food Photo</Text>
             <Pressable onPress={() => handlePickPhoto("camera")} className="flex-row items-center gap-3 py-4 rounded-xl px-4 mb-2" style={{ backgroundColor: c.buttonBg }}>
               <MaterialCommunityIcons name="camera" size={24} color={accent.cyan} />
@@ -825,14 +826,14 @@ export function LogMealModal({ visible, onClose, userId, quickAddFoods, recentFo
             <Pressable onPress={() => setShowPhotoPicker(false)} className="py-3 items-center" style={{ backgroundColor: c.buttonBg }}>
               <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Save as Meal Prompt */}
       <Modal visible={showSaveAsMeal} transparent animationType="fade" onRequestClose={() => setShowSaveAsMeal(false)}>
         <Pressable className="flex-1 justify-center items-center" style={{ backgroundColor: c.overlay }} onPress={() => setShowSaveAsMeal(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-2xl p-6 w-80" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6 w-80" floating={false}>
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 18, marginBottom: 4 }}>Save as Meal</Text>
             <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 13, marginBottom: 16 }}>
               {store.stagedItems.length} {store.stagedItems.length === 1 ? "item" : "items"} will be saved as a reusable meal template.
@@ -869,14 +870,14 @@ export function LogMealModal({ visible, onClose, userId, quickAddFoods, recentFo
                 <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold", fontSize: 15 }}>Save</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Edit Staged Item Modal */}
-      <Modal visible={!!editingItem} transparent animationType="slide" onRequestClose={() => setEditingItem(null)}>
+      <Modal visible={!!editingItem} transparent animationType="fade" onRequestClose={() => setEditingItem(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setEditingItem(null)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setEditingItem(null)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -947,7 +948,7 @@ export function LogMealModal({ visible, onClose, userId, quickAddFoods, recentFo
                 </Pressable>
               </>
             )}
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </Modal>

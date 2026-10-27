@@ -1,7 +1,6 @@
 import "../global.css";
 import { useEffect, useState } from "react";
 import { Stack } from "expo-router";
-import { useColorScheme } from "react-native";
 import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
@@ -69,8 +68,7 @@ function InnerLayout() {
   const setFastingHours = useFastingStore((s) => s.setFastingHours);
   const setEatingHours = useFastingStore((s) => s.setEatingHours);
   const { profile, loading: profileLoading } = useProfile(user?.id ?? null);
-  const { theme, loaded: themeLoaded, loadTheme, setResolvedTheme, mode } = useThemeStore();
-  const systemScheme = useColorScheme();
+  const { theme } = useThemeStore();
   const { setFromProfile, loadTrackers } = useTrackerStore();
   const accent = getAccentColors(theme);
 
@@ -107,7 +105,6 @@ function InnerLayout() {
 
   useEffect(() => {
     loadGoals();
-    loadTheme();
     setupNotifications();
     useFastingStore.getState().restoreTimer();
     useFoodLogStore.getState().loadFromStorage();
@@ -116,15 +113,8 @@ function InnerLayout() {
   }, []);
 
   useEffect(() => {
-    const resolved = mode === "system" ? (systemScheme ?? "dark") : mode;
-    setResolvedTheme(resolved);
-  }, [mode, systemScheme, setResolvedTheme]);
-
-  useEffect(() => {
-    if (themeLoaded) {
-      applyTheme(theme);
-    }
-  }, [theme, themeLoaded]);
+    applyTheme();
+  }, []);
 
   useEffect(() => {
     if (profile && !profileLoading) {
@@ -138,7 +128,7 @@ function InnerLayout() {
 
   if (!ready) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: theme === "dark" ? "#0C0C0E" : "#F6F4EF" }}>
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: getThemeColors(theme).bg }}>
         <Animated.Image source={require("../assets/icon.png")} style={[{ width: 48, height: 48, borderRadius: 10 }, splashLogoStyle]} />
         <Text style={{ color: accent.lime, fontFamily: "Inter_800ExtraBold", fontSize: 32, letterSpacing: -0.5, marginTop: 12 }}>FastTrack</Text>
       </View>

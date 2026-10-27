@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, TextInput, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
@@ -27,9 +28,9 @@ export function EditGoalModal({ visible, currentGoal, exerciseName, onSave, onCa
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onCancel}>
-        <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+        <GlassSheet className="p-6">
           <View className="flex-row justify-between items-center mb-6">
             <Pressable onPress={onCancel}>
               <Text style={{ color: c.textSecondary, fontFamily: "Inter_400Regular" }}>Cancel</Text>
@@ -107,7 +108,7 @@ export function EditGoalModal({ visible, currentGoal, exerciseName, onSave, onCa
               <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold" }}>Save</Text>
             </Pressable>
           </View>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

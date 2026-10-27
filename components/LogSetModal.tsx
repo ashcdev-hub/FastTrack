@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
 import type { WorkoutGoal } from "@/lib/types";
@@ -26,9 +27,9 @@ export function LogSetModal({ visible, goal, weightKg, onClose, onLog }: LogSetM
   const handleLog = () => { onLog(reps, sets); setReps(10); setSets(1); onClose(); };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+        <GlassSheet className="p-6">
           <View className="flex-row justify-between items-center mb-6">
             <Pressable onPress={onClose}>
               <Text style={{ color: c.textSecondary, fontFamily: "Inter_400Regular" }}>Cancel</Text>
@@ -98,7 +99,7 @@ export function LogSetModal({ visible, goal, weightKg, onClose, onLog }: LogSetM
           <Pressable onPress={handleLog} className="rounded-xl py-3" style={{ backgroundColor: accent.lime }}>
             <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold" }} className="text-center">Log Set</Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

@@ -6,7 +6,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { useFastingStore } from "@/store/useFastingStore";
 import { ScheduleSelector } from "@/components/ScheduleSelector";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 
 export default function ScheduleScreen() {
   const router = useRouter();

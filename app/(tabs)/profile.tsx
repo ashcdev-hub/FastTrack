@@ -2,13 +2,16 @@ import React, { useRef, useState } from "react";
 import { View, Text, ScrollView, Pressable, Image } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useMyMeals } from "@/hooks/useMyMeals";
 import { MyMealsManagerModal } from "@/components/MyMealsManagerModal";
 import { useTrackerStore } from "@/store/useTrackerStore";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useToast } from "@/hooks/useToast";
 import { Toast } from "@/components/Toast";
 import { SettingsPanel } from "@/components/SettingsPanel";
@@ -37,6 +40,7 @@ export default function ProfileScreen() {
   };
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: c.bg }}>
@@ -45,9 +49,11 @@ export default function ProfileScreen() {
 
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85, paddingHorizontal: 20, paddingTop: 24 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM, paddingHorizontal: 20, paddingTop: 24 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Greeting */}
@@ -88,13 +94,13 @@ export default function ProfileScreen() {
             router.replace("/(auth)/login");
           }}
           className="rounded-xl py-4 mb-section-gap"
-          style={{ backgroundColor: ACCENT.roseBg, borderWidth: 1, borderColor: ACCENT.roseBorder }}
+          style={{ backgroundColor: accent.roseBg, borderWidth: 1, borderColor: accent.roseBorder }}
         >
-          <Text style={{ color: ACCENT.rose, fontFamily: "Inter_700Bold", textAlign: "center" }}>
+          <Text style={{ color: accent.rose, fontFamily: "Inter_700Bold", textAlign: "center" }}>
             Sign Out
           </Text>
         </Pressable>
-      </ScrollView>
+      </Animated.ScrollView>
 
       <MyMealsManagerModal visible={showMyMealsManager} userId={user?.id ?? undefined} onClose={() => setShowMyMealsManager(false)} />
     </SafeAreaView>

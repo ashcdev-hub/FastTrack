@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
@@ -29,9 +30,9 @@ export function PeriodSettingsModal({ visible, settings, onSave, onClose }: Peri
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+        <GlassSheet className="p-6">
           <View className="flex-row justify-between items-center mb-5">
             <Pressable onPress={onClose}>
               <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -113,7 +114,7 @@ export function PeriodSettingsModal({ visible, settings, onSave, onClose }: Peri
               </Pressable>
             ))}
           </View>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

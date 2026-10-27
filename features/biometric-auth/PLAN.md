@@ -1,6 +1,6 @@
-# Biometric Authentication — Implementation Plan
+# Biometric Authentication: Implementation Plan
 
-> **Status**: Planned — not started. No paid developer account needed on either platform.
+> **Status**: Planned, not started. No paid developer account needed on either platform.
 
 ---
 
@@ -14,7 +14,7 @@ Add optional Face ID / Touch ID (iOS) or fingerprint/face unlock (Android) prote
 | Android (Expo Go) | `expo-local-authentication` wraps `BiometricPrompt` | PIN/pattern/password via `BiometricManager` |
 | Web | `hasHardwareAsync()` returns `false` → lock screen is bypassed entirely | N/A |
 | iOS dev build | Same as Expo Go, no additional entitlements needed | Device passcode |
-| iOS App Store | Same — no restricted capabilities; works on free cert | Device passcode |
+| iOS App Store | Same: no restricted capabilities; works on free cert | Device passcode |
 
 ## Auth Flow
 
@@ -93,13 +93,13 @@ const result = await LocalAuthentication.authenticateAsync({
 
 | Concern | Detail |
 |---------|--------|
-| **Expo Go support** | Works on both iOS and Android Expo Go — no dev build needed |
+| **Expo Go support** | Works on both iOS and Android Expo Go: no dev build needed |
 | **Free cert** | iOS `LAContext` requires no entitlements; works on Personal Team |
-| **Web** | `hasHardwareAsync()` returns `false` — bypass lock screen entirely |
+| **Web** | `hasHardwareAsync()` returns `false`: bypass lock screen entirely |
 | **App Store Review** | Biometrics are a standard iOS feature; no review friction |
 | **Android permissions** | `USE_BIOMETRIC` permission auto-merged by Expo; no manual manifest entry |
 | **Edge cases** | Device without biometrics enrolled → `isEnrolledAsync()` is `false` → toggle hidden in settings |
-| **Security** | Biometrics are device-level only — no biometric data leaves the device. The app just gets a `success`/`failure` boolean |
+| **Security** | Biometrics are device-level only: no biometric data leaves the device. The app just gets a `success`/`failure` boolean |
 
 ## Not in Scope
 

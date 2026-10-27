@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
@@ -97,9 +98,9 @@ export function FastCalendar({ visible, userId, fastingHours, onClose }: FastCal
   const selectedDaySessions = selectedDate ? getSessionsForDay(selectedDate) : [];
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+        <GlassSheet className="p-6">
           <View className="flex-row justify-between items-center mb-5">
             <Pressable onPress={prevMonth} className="p-2 rounded-xl" style={{ backgroundColor: c.buttonBg }}>
               <MaterialCommunityIcons name="chevron-left" size={24} color={c.text} />
@@ -247,7 +248,7 @@ export function FastCalendar({ visible, userId, fastingHours, onClose }: FastCal
               Close
             </Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

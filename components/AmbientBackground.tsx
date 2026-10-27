@@ -9,6 +9,7 @@ export function AmbientBackground() {
   const accent = getAccentColors(theme);
   const c = getThemeColors(theme);
 
+
   return (
     <LinearGradient
       colors={[

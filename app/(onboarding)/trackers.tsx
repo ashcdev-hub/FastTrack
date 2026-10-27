@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
 import { useTrackerStore, DEFAULT_TRACKERS } from "@/store/useTrackerStore";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import type { TrackerId } from "@/lib/types";
 import { GlassPanel } from "@/components/GlassPanel";
 

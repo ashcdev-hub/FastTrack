@@ -4,14 +4,14 @@
 import { Platform } from "react-native";
 import { applyTheme } from "../dark-mode";
 
-function installFakeDocument(initialHasDark = false) {
+function installFakeDocument() {
   const classList = {
-    classes: new Set<string>(initialHasDark ? ["dark"] : []),
+    classes: new Set<string>(),
     add: jest.fn(function (cls: string) { classList.classes.add(cls); }),
     remove: jest.fn(function (cls: string) { classList.classes.delete(cls); }),
   };
   const fakeDocument = {
-    documentElement: { classList },
+    documentElement: { classList, style: {} as Record<string, string> },
   };
   (globalThis as any).document = fakeDocument;
   return { classList, fakeDocument };
@@ -38,48 +38,38 @@ describe("applyTheme", () => {
       setPlatform("web");
     });
 
-    test("adds 'dark' class when applying dark theme", () => {
-      const { classList } = installFakeDocument(false);
-      applyTheme("dark");
+    test("adds the 'dark' class", () => {
+      const { classList } = installFakeDocument();
+      applyTheme();
       expect(classList.add).toHaveBeenCalledWith("dark");
     });
 
-    test("removes 'dark' class when applying light theme", () => {
-      const { classList } = installFakeDocument(true);
-      applyTheme("light");
-      expect(classList.remove).toHaveBeenCalledWith("dark");
-    });
-
-    test("does not remove 'dark' when applying dark theme", () => {
-      const { classList } = installFakeDocument(false);
-      applyTheme("dark");
+    test("never removes the 'dark' class", () => {
+      const { classList } = installFakeDocument();
+      applyTheme();
       expect(classList.remove).not.toHaveBeenCalled();
     });
 
-    test("does not add 'dark' when applying light theme", () => {
-      const { classList } = installFakeDocument(true);
-      applyTheme("light");
-      expect(classList.add).not.toHaveBeenCalled();
+    test("paints the document with the dark canvas colour", () => {
+      const { fakeDocument } = installFakeDocument();
+      applyTheme();
+      expect(fakeDocument.documentElement.style.backgroundColor).toBe("#131313");
     });
   });
 
   describe("on native (iOS/Android)", () => {
     test("is a no-op on iOS even if document exists", () => {
       setPlatform("ios");
-      const { classList } = installFakeDocument(false);
-      applyTheme("dark");
-      applyTheme("light");
+      const { classList } = installFakeDocument();
+      applyTheme();
       expect(classList.add).not.toHaveBeenCalled();
-      expect(classList.remove).not.toHaveBeenCalled();
     });
 
     test("is a no-op on Android even if document exists", () => {
       setPlatform("android");
-      const { classList } = installFakeDocument(false);
-      applyTheme("dark");
-      applyTheme("light");
+      const { classList } = installFakeDocument();
+      applyTheme();
       expect(classList.add).not.toHaveBeenCalled();
-      expect(classList.remove).not.toHaveBeenCalled();
     });
   });
 });

@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: FastTrack — Lime & Cyan Dark Glass
+name: FastTrack, Lime & Cyan Dark Glass
 description: A high-contrast dark-mode fitness tracker for intermittent fasting, workouts, and macros. Built around a single electric lime accent, a cool cyan secondary, and a coral warning. Visual language is glass-morphism, dense data display, and monospaced-feeling labels via Space Grotesk.
 colors:
   primary: "#c3f400"
@@ -225,7 +225,7 @@ components:
     size: 44px
 ---
 
-# Design System: FastTrack — Lime & Cyan Dark Glass
+# Design System: FastTrack: Lime & Cyan Dark Glass
 
 **Source of truth for the FastTrack fitness tracking app.** This document captures the visual identity so AI design tools (Google Stitch, etc.) and human designers can reproduce, extend, and redesign the app with consistent results.
 
@@ -233,15 +233,15 @@ components:
 
 ## Overview
 
-FastTrack is a **dark-mode-first** fitness tracker for intermittent fasting, workouts, and macros. The aesthetic is **technical, dense, and electric** — closer to a high-end sports watch or a Bloomberg terminal than a wellness app. Every screen should feel like a control panel: data-forward, glanceable, and engineered.
+FastTrack is a **dark-mode-first** fitness tracker for intermittent fasting, workouts, and macros. The aesthetic is **technical, dense, and electric**, closer to a high-end sports watch or a Bloomberg terminal than a wellness app. Every screen should feel like a control panel: data-forward, glanceable, and engineered.
 
 The visual personality is defined by three tensions:
 
 1. **Dark canvas, electric accent.** Almost everything is a near-black or translucent surface. A single electric lime (`#c3f400`) is reserved for the most important action or status on a screen. Nothing competes.
-2. **Glass, not cards.** All containers are translucent dark surfaces with a subtle 20px backdrop blur. There are no drop shadows. Depth comes from tonal layering — surface, card, elevated.
-3. **Monospaced-feeling labels, humanist body.** Space Grotesk is used for all data, labels, and stats — uppercase, tracked-out, technical. Inter carries the human voice for body text, headlines, and prompts.
+2. **Glass, not cards.** All containers are translucent dark surfaces with a subtle 20px backdrop blur. There are no drop shadows. Depth comes from tonal layering, surface, card, elevated.
+3. **Monospaced-feeling labels, humanist body.** Space Grotesk is used for all data, labels, and stats, uppercase, tracked-out, technical. Inter carries the human voice for body text, headlines, and prompts.
 
-The app is mobile-first (iOS-sized, 1170×2532 design canvas) with a five-tab bottom navigation: **Home, Fast, Workout, Food, Profile**. The Profile tab doubles as the full settings hub — there is no separate settings page.
+The app is mobile-first (iOS-sized, 1170×2532 design canvas) with a five-tab bottom navigation: **Home, Fast, Workout, Food, Profile**. The Profile tab doubles as the full settings hub, there is no separate settings page.
 
 Brand voice: **confident, minimal, no marketing fluff.** No emoji. No illustrations. No gradients. The UI is the brand.
 
@@ -253,12 +253,12 @@ The palette is rooted in **near-black neutrals** with two electric accents and a
 
 ### Accents (functional roles)
 
-- **Electric Lime (`#c3f400`) — primary.** Reserved for the single most important action or status on a screen: the primary button, active fast progress, the user's current rep count, the active tab indicator. Never decorative. Pairs with a near-black text color (`#161e00`) for maximum contrast.
-- **Cyan (`#00daf3`) — secondary.** Used for the eating-phase progress ring, water/hydration data, secondary CTAs, and links. Cool, technical, and clearly distinct from the lime.
-- **Coral (`#FF6B52`) — tertiary / warning.** Used sparingly for "fast started at", delete confirmations, and alerts. Never for primary actions.
-- **Rose (`#F43F5E`) — error / destructive.** Sign Out button, destructive actions, error states. Always paired with a soft red-tinted background.
-- **Amber (`#FBBF24`) — warning.** Streak-at-risk, deadline approaching, attention needed.
-- **Sky (`#38BDF8`) — info.** Tips, hints, neutral callouts.
+- **Electric Lime (`#c3f400`), primary.** Reserved for the single most important action or status on a screen: the primary button, active fast progress, the user's current rep count, the active tab indicator. Never decorative. Pairs with a near-black text color (`#161e00`) for maximum contrast.
+- **Cyan (`#00daf3`), secondary.** Used for the eating-phase progress ring, water/hydration data, secondary CTAs, and links. Cool, technical, and clearly distinct from the lime.
+- **Coral (`#FF6B52`), tertiary / warning.** Used sparingly for "fast started at", delete confirmations, and alerts. Never for primary actions.
+- **Rose (`#F43F5E`), error / destructive.** Sign Out button, destructive actions, error states. Always paired with a soft red-tinted background.
+- **Amber (`#FBBF24`), warning.** Streak-at-risk, deadline approaching, attention needed.
+- **Sky (`#38BDF8`), info.** Tips, hints, neutral callouts.
 
 ### Neutrals (surfaces and text)
 
@@ -289,7 +289,7 @@ Every accent has a paired translucent background and border for badges, active s
 
 ### Color rules
 
-- **One primary action per screen.** If two buttons both need lime, you've made a design mistake — demote the second to `button-secondary` (translucent white).
+- **One primary action per screen.** If two buttons both need lime, you've made a design mistake, demote the second to `button-secondary` (translucent white).
 - **Lime only on dark.** The lime is calibrated for `#131313`–`#2a2a2a` backgrounds. Don't use it on white or light.
 - **Coral is for events, not UI.** It's a status color. The eating window and the delete button earn it; a tab icon does not.
 - **No full-bleed colored backgrounds.** Accents live in buttons, rings, progress bars, and badges. Page surfaces stay dark.
@@ -312,10 +312,10 @@ Inter carries every piece of natural-language content. It is friendly enough for
 
 ### Space Grotesk (geometric / mono-feeling)
 
-Space Grotesk is reserved for **all data and metadata**. Its geometric construction evokes precision — stopwatch tick marks, monitor gauges, dashboards. It is always used uppercase with generous letter spacing when used as labels.
+Space Grotesk is reserved for **all data and metadata**. Its geometric construction evokes precision, stopwatch tick marks, monitor gauges, dashboards. It is always used uppercase with generous letter spacing when used as labels.
 
-- **Stats XL (`SpaceGrotesk_600SemiBold`, 40px, -0.04em):** Hero numbers — the timer, current weight, current calories. Tightly tracked.
-- **Stats LG (`SpaceGrotesk_600SemiBold`, 32px):** Secondary stats — daily macros, weekly totals.
+- **Stats XL (`SpaceGrotesk_600SemiBold`, 40px, -0.04em):** Hero numbers, the timer, current weight, current calories. Tightly tracked.
+- **Stats LG (`SpaceGrotesk_600SemiBold`, 32px):** Secondary stats, daily macros, weekly totals.
 - **Label Caps (`SpaceGrotesk_700Bold`, 12px, +0.1em, UPPERCASE):** Every section heading, every tab label, every chip, every metadata row. This is the spine of the visual language.
 - **Label SM (`SpaceGrotesk_700Bold`, 10px, +0.1em, UPPERCASE):** Inline labels, badge text, status pills.
 
@@ -342,7 +342,7 @@ Mobile-first, single-column scrolling. The app is designed for an iPhone canvas 
 
 ### Fixed Top App Bar
 
-Every tab has the same top bar pattern — no bell, no cog:
+Every tab has the same top bar pattern, no bell, no cog:
 
 - **Height:** 44px content + 8px top padding to clear the iPhone notch.
 - **Left side:** A 32px circular avatar placeholder (account icon) + the "FastTrack" wordmark in `Inter_800ExtraBold`, 22px, lime (`#c3f400`), letter-spacing -0.5px.
@@ -350,10 +350,12 @@ Every tab has the same top bar pattern — no bell, no cog:
 
 ### Bottom Tab Bar
 
-- **Height:** 85px total (8px top padding + 22px icons + 10px label + 28px bottom safe area).
-- **5 tabs, equal width:** Home (view-dashboard), Fast (timer), Workout (dumbbell), Food (food-apple), Profile (account-circle).
-- **Active tint:** Lime. Inactive tint: `rgba(229,226,225,0.3)`.
-- **Labels:** Space Grotesk 700, 10px, +0.5px letter-spacing, 2px top margin from icon.
+- **Shape:** A floating 64px frosted pill with 32px radius, 12px side margins and 12px below the safe-area inset. Capped at 520px on wide screens.
+- **Backdrop:** `BlurView` on native, `backdrop-filter` on web, plus a 1px `rgba(255,255,255,0.16)` border and a soft shadow.
+- **Tabs:** Home (view-dashboard), Fast (timer), Workout (dumbbell), Food (food-apple), Period (calendar-heart, optional), Profile (account-circle).
+- **Active state:** Lime icon and label on a 10% lime pill, with a lime glow behind it. Inactive tint: `rgba(229,226,225,0.3)`.
+- **Labels:** Space Grotesk 700, 10px, +0.5px letter-spacing, 3px top margin from the icon.
+- **Behaviour:** Visible until the user scrolls, hides 2.6s after scrolling stops, returns on scroll, tab change, keyboard dismiss and app resume. Hides while the keyboard is open. Screens reserve 112px at the bottom.
 
 ### Card layout
 
@@ -371,28 +373,31 @@ Every tab has the same top bar pattern — no bell, no cog:
 
 ## Elevation & Depth
 
-There are **no drop shadows** in the design. Depth is conveyed entirely through **tonal layering** — every "raised" element is one or two steps lighter than the surface beneath it, with optional translucency and a subtle border.
+The content layer has no drop shadows. Depth comes from **tonal layering**: every raised element is one or two steps lighter than the surface beneath it, with optional translucency and a subtle border. Only the floating tab bar and glass sheets, which sit above the content, carry a soft shadow.
 
 ### Surface hierarchy (bottom to top)
 
-1. **`#131313` (bg)** — Page background. The deepest layer.
-2. **`rgba(28,28,30,0.8)` with 20px backdrop-blur (card-bg)** — Standard card. The most common elevated surface.
-3. **`#1c1b1b` (card-bg-alt)** — Opaque heavy card. Used when the card needs to feel more solid (e.g., the weight chart container on Profile).
-4. **`#201f1f` (surface)** — Mid-level surface. Used inside the FastingTimer for the center badge.
-5. **`#2a2a2a` (elevated)** — Modal sheets, popovers, the "edit goal" bottom sheet, the top layer of any stack.
+1. **`#131313` (bg)**: Page background. The deepest layer.
+2. **`rgba(28,28,30,0.8)` with 20px backdrop-blur (card-bg)**: Standard card. The most common elevated surface.
+3. **`#1c1b1b` (card-bg-alt)**: Opaque heavy card. Used when the card needs to feel more solid (e.g., the weight chart container on Profile).
+4. **`#201f1f` (surface)**: Mid-level surface. Used inside the FastingTimer for the center badge.
+5. **`#2a2a2a` (elevated)**: Modal sheets, popovers, the "edit goal" bottom sheet, the top layer of any stack.
 
 ### Card borders
 
-- Every card has a 1px border in `rgba(44,44,46,1)`. The border is what defines the card edge against the page background — without it, translucent cards disappear on the same-color background.
+- Every card has a 1px border in `rgba(44,44,46,1)`. The border is what defines the card edge against the page background, without it, translucent cards disappear on the same-color background.
 - Buttons, inputs, and chips also have subtle white-tinted borders (`rgba(255,255,255,0.12)`).
 
-### Glass panel utility
+### Glass surfaces
 
-- The `glass-panel` class applies `background: rgba(28,28,30,0.8)`, `backdrop-filter: blur(20px)`, and a 1px border in `rgba(44,44,46,1)`. Use it on every rounded-xl card across the app — never inline the styles.
+- Cards use `<GlassPanel>` (`components/GlassPanel.tsx`), which applies the translucent card background and 1px border inline. Supports `as="pressable"` and `rounded={false}`.
+- Sheets and dialogs use `<GlassSheet>` (`components/GlassSheet.tsx`): frosted backdrop, grabber handle, 28px radius, fixed 12px margins, spring entrance and a keyboard lift.
+- The blur layer is `<GlassBackdrop>`. It uses `BlurView` on native and applies `backdrop-filter` directly to the DOM node on web, because react-native-web drops the style property.
+- Do not use the old `glass-panel` class or inline rgba backgrounds on panel shells.
 
 ### When to use a shadow
 
-- **Don't.** The only time shadows appear are very subtle `shadow-lime` glows on the primary button (offset 0,0 / opacity 0.15 / radius 20). Every other depth cue comes from color and translucency.
+- Not on cards or buttons. Shadows are reserved for the floating tab bar and glass sheets, which float above the content. Every other depth cue comes from colour, translucency and borders.
 
 ---
 
@@ -414,7 +419,7 @@ The shape language is **rounded and confident**. There are no sharp corners anyw
 
 - **All cards use 16px.** No exceptions.
 - **All buttons use 12px.** Slightly tighter than the card to make the button feel like a "press" inside the card.
-- **The FastingTimer progress ring is a circle with no rounded corners** — but the inner AUTOPHAGY ACTIVE / EATING WINDOW badge is `full` (pill).
+- **The FastingTimer progress ring is a circle with no rounded corners**: but the inner AUTOPHAGY ACTIVE / EATING WINDOW badge is `full` (pill).
 - **No mixed rounding on the same component.** A card and its contained button can be 16px / 12px respectively, but a single element never mixes radii on different sides.
 
 ### Icons
@@ -433,7 +438,7 @@ The design system is built around a small set of atoms. Every screen is composed
 
 ### Buttons
 
-**Primary button** — The most important action on the screen. Always lime. Always full-width on mobile.
+**Primary button**, The most important action on the screen. Always lime. Always full-width on mobile.
 
 - Background: `#c3f400` (primary)
 - Text: `#161e00` (primary-on) in `Inter_700Bold`, 18px
@@ -442,7 +447,7 @@ The design system is built around a small set of atoms. Every screen is composed
 - Optional: a faint lime glow shadow (offset 0,0 / opacity 0.15 / radius 20)
 - Leading icon: 20–22px, primary-on color
 
-**Secondary button** — Every other action. Translucent white on dark.
+**Secondary button**, Every other action. Translucent white on dark.
 
 - Background: `rgba(255,255,255,0.08)` (button-bg)
 - Text: `#ffffff` in `Inter_700Bold`, 14–16px
@@ -450,14 +455,14 @@ The design system is built around a small set of atoms. Every screen is composed
 - Radius: 12px
 - Border: 1px `rgba(255,255,255,0.12)` (subtle)
 
-**Icon button** — Square, used in headers and compact actions.
+**Icon button**, Square, used in headers and compact actions.
 
 - Background: `rgba(255,255,255,0.08)`
 - Size: 44×44px
 - Radius: 12px
 - Icon: 22px, `#e5e2e1` (text-secondary)
 
-**Destructive button** — Sign Out, delete confirmations.
+**Destructive button**, Sign Out, delete confirmations.
 
 - Background: `rgba(244,63,94,0.12)` (errorBg)
 - Border: 1px `rgba(244,63,94,0.3)` (errorBorder)
@@ -468,7 +473,7 @@ The design system is built around a small set of atoms. Every screen is composed
 - **Default card:** 16px radius, 20px padding, `card-bg` background with backdrop blur, 1px `card-border`.
 - **Card header pattern:** A `label-caps` row at the top (12px Space Grotesk 700, uppercase, +0.1em letter-spacing) in `text-muted` color, with an optional action or counter on the right.
 - **Card body:** Inter for copy, Space Grotesk for any numbers or stats.
-- **Cards are never interactive themselves** — they contain Pressables, but the card surface itself is a layout container.
+- **Cards are never interactive themselves**: they contain Pressables, but the card surface itself is a layout container.
 
 ### Inputs
 
@@ -594,7 +599,7 @@ Used in the schedule preview panel (labeled "IF YOU START NOW" / "PREVIEW" when 
 - Top: Category label-caps + exercise name in Inter 700 28px.
 - Right: Current reps (lime Space Grotesk 600 40px) / goal.
 - Middle: A stepper row showing the day's total reps, with - and + buttons.
-- Below: Two side-by-side secondary buttons — "Edit Goal" (opens modal) and "Remove" (toggleable, with confirmation).
+- Below: Two side-by-side secondary buttons, "Edit Goal" (opens modal) and "Remove" (toggleable, with confirmation).
 
 ### Weight Chart
 
@@ -634,10 +639,10 @@ Used in the schedule preview panel (labeled "IF YOU START NOW" / "PREVIEW" when 
 - **Do layer surfaces with translucency and tone, not shadows.** card-bg on bg on elevated creates depth.
 - **Do set all section headings in Space Grotesk uppercase with letter-spacing.** Even inside cards. Even in modals.
 - **Do use the glass-panel utility for every rounded-xl card.** Never inline the styles.
-- **Do show 44×44px minimum touch targets.** Icon buttons, chips, mood selectors — all at least 44px.
+- **Do show 44×44px minimum touch targets.** Icon buttons, chips, mood selectors, all at least 44px.
 - **Do pair every accent with a 12-15% translucent background and a 30% border** for badges, confirmation dialogs, and active states.
 - **Do use the secondary cyan for water, the eating phase, and "info" supplementary data.** It balances the lime without competing.
-- **Do keep the header bars clean** — no bell, no cog. The Profile tab is the only place settings live.
+- **Do keep the header bars clean**: no bell, no cog. The Profile tab is the only place settings live.
 - **Do use 1.5px or 1px progress bars for in-card data.** Reserve the big ring (320px) for the FastingTimer hero only.
 
 ### Don't

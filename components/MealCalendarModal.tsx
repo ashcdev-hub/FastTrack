@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from "react";
 import { Pressable, View, Text, ScrollView, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import type { FoodLogEntry } from "@/lib/types";
 
 const MONTH_NAMES = [
@@ -101,9 +102,9 @@ export function MealCalendarModal({ visible, entries, onClose, onDeleteEntry, on
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated, maxHeight: "85%" }}>
+        <GlassSheet className="p-6" style={{ maxHeight: "85%" }}>
           <View className="flex-row justify-between items-center mb-5">
             <Pressable onPress={prevMonth} className="p-2 rounded-xl" style={{ backgroundColor: c.buttonBg }}>
               <MaterialCommunityIcons name="chevron-left" size={24} color={c.text} />
@@ -211,13 +212,13 @@ export function MealCalendarModal({ visible, entries, onClose, onDeleteEntry, on
           <Pressable onPress={onClose} className="py-3 mt-4 items-center" style={{ backgroundColor: c.buttonBg }}>
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold" }}>Close</Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
 
       {/* Edit Modal */}
-      <Modal visible={!!editingEntry} transparent animationType="slide" onRequestClose={() => setEditingEntry(null)}>
+      <Modal visible={!!editingEntry} transparent animationType="fade" onRequestClose={() => setEditingEntry(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setEditingEntry(null)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setEditingEntry(null)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -271,14 +272,14 @@ export function MealCalendarModal({ visible, entries, onClose, onDeleteEntry, on
                 </Pressable>
               </>
             )}
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Delete Confirmation Modal */}
-      <Modal visible={!!deleteConfirmId} transparent animationType="slide" onRequestClose={() => setDeleteConfirmId(null)}>
+      <Modal visible={!!deleteConfirmId} transparent animationType="fade" onRequestClose={() => setDeleteConfirmId(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setDeleteConfirmId(null)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
               Delete this meal?
             </Text>
@@ -289,11 +290,11 @@ export function MealCalendarModal({ visible, entries, onClose, onDeleteEntry, on
               <Pressable onPress={() => setDeleteConfirmId(null)} className="flex-1 py-3.5 items-center" style={{ backgroundColor: c.buttonBg }}>
                 <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 15 }}>Cancel</Text>
               </Pressable>
-              <Pressable onPress={handleDelete} className="flex-1 py-3.5 items-center" style={{ backgroundColor: ACCENT.rose }}>
+              <Pressable onPress={handleDelete} className="flex-1 py-3.5 items-center" style={{ backgroundColor: accent.rose }}>
                 <Text style={{ color: "#FFFFFF", fontFamily: "Inter_700Bold", fontSize: 15 }}>Delete</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </Modal>

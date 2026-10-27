@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { format } from "date-fns";
 import { useSessionCheckIns } from "@/hooks/useFastCheckIns";
@@ -9,7 +10,7 @@ import { MoodChart } from "@/components/MoodChart";
 import { WeeklyCalendar } from "@/components/WeeklyCalendar";
 import { FastCalendar } from "@/components/FastCalendar";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useAuth } from "@/hooks/useAuth";
 import type { FastingSession } from "@/lib/types";
 
@@ -145,9 +146,9 @@ export function PreviousFasts({ sessions, fastingHours, onDelete }: PreviousFast
       )}
 
       {/* Delete Confirmation Modal */}
-      <Modal visible={deleteTarget !== null} transparent animationType="slide" onRequestClose={() => setDeleteTarget(null)}>
+      <Modal visible={deleteTarget !== null} transparent animationType="fade" onRequestClose={() => setDeleteTarget(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setDeleteTarget(null)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
               Delete this fast?
             </Text>
@@ -158,11 +159,11 @@ export function PreviousFasts({ sessions, fastingHours, onDelete }: PreviousFast
               <Pressable onPress={() => setDeleteTarget(null)} className="flex-1 py-3.5 items-center" style={{ backgroundColor: c.buttonBg }}>
                 <Text style={{ color: c.text, fontFamily: "Inter_700Bold" }}>Cancel</Text>
               </Pressable>
-              <Pressable onPress={() => { if (deleteTarget) { onDelete(deleteTarget.id); setDeleteTarget(null); } }} className="flex-1 py-3.5 items-center" style={{ backgroundColor: ACCENT.rose }}>
+              <Pressable onPress={() => { if (deleteTarget) { onDelete(deleteTarget.id); setDeleteTarget(null); } }} className="flex-1 py-3.5 items-center" style={{ backgroundColor: accent.rose }}>
                 <Text style={{ color: c.textOnDark, fontFamily: "Inter_700Bold" }}>Delete</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 

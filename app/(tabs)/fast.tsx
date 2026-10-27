@@ -1,6 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Pressable, View, Text, ScrollView, TextInput, Modal, Image, Platform } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "@/hooks/useAuth";
 import { useFastingSession } from "@/hooks/useFastingSession";
@@ -22,7 +26,7 @@ import { CheckInTimeline } from "@/components/CheckInTimeline";
 import { MoodChart } from "@/components/MoodChart";
 import { CustomScheduleModal } from "@/components/CustomScheduleModal";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { scheduleFastingReminder, cancelAllNotifications, scheduleDailyFastReminder, scheduleCheckInReminder, scheduleWaterReminders, scheduleEatingWindowReminder, checkAndNotifyStreakMilestone } from "@/lib/notifications";
 import { getFastingPhase, getEatingPhase } from "@/lib/fasting-phases";
 import { format, addHours, isSameDay, addDays } from "date-fns";
@@ -44,9 +48,9 @@ const EXTENDED_PRESETS = [
 ];
 
 const MOODS = [
-  { value: 4, label: "HAPPY", icon: "emoticon-happy", color: "#c3f400" },
-  { value: 3, label: "NEUTRAL", icon: "emoticon-neutral", color: "#00daf3" },
-  { value: 1, label: "LOW ENERGY", icon: "emoticon-sad", color: "#FF6B52" },
+  { value: 4, label: "HAPPY", icon: "emoticon-happy", tone: "lime" as const },
+  { value: 3, label: "NEUTRAL", icon: "emoticon-neutral", tone: "cyan" as const },
+  { value: 1, label: "LOW ENERGY", icon: "emoticon-sad", tone: "coral" as const },
 ];
 
 type Phase = "idle" | "fasting" | "eating";
@@ -326,6 +330,7 @@ export default function FastScreen() {
     : 0;
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
   const { confettiRef, fire: fireConfetti } = useConfetti();
 
   return (
@@ -333,24 +338,13 @@ export default function FastScreen() {
       <AmbientBackground />
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85, paddingHorizontal: 20, paddingTop: 24 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM, paddingHorizontal: 20, paddingTop: 24 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Current Protocol Header */}
-        {(phase !== "idle" || selectedSchedule) && (
-          <View className="items-center mb-section-gap">
-            <Text style={{ color: c.textMuted, fontFamily: "SpaceGrotesk_700Bold", fontSize: 12, letterSpacing: 1, textTransform: "uppercase" }}>
-              Current Protocol
-            </Text>
-            <View className="flex-row items-center gap-2 mt-1">
-              <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 28 }}>{scheduleLabel} Fast</Text>
-              <MaterialCommunityIcons name="lightning-bolt" size={20} color={accent.lime} />
-            </View>
-          </View>
-        )}
-
         {/* Timer Ring */}
         {phase === "idle" ? (
           <View className="items-center mb-section-gap">
@@ -365,6 +359,7 @@ export default function FastScreen() {
                 elapsedHours={0}
                 elapsedMinutesPart={0}
                 elapsedSeconds={0}
+                centerLabel={selectedSchedule}
               />
             </View>
 
@@ -570,9 +565,9 @@ export default function FastScreen() {
             </Pressable>
 
             {/* Break Fast Confirmation */}
-            <Modal visible={showBreakConfirm} transparent animationType="slide" onRequestClose={() => setShowBreakConfirm(false)}>
+            <Modal visible={showBreakConfirm} transparent animationType="fade" onRequestClose={() => setShowBreakConfirm(false)}>
               <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowBreakConfirm(false)}>
-                <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+                <GlassSheet className="p-6">
                   <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
                     Break Your Fast?
                   </Text>
@@ -587,10 +582,10 @@ export default function FastScreen() {
                       {Math.round(pct * 100)}%
                     </Text>
                   </View>
-                  <View className="glass-bg p-5 mb-4" style={{ borderColor: "rgba(244,63,94,0.3)" }}>
+                  <View className="p-5 mb-4" style={{ borderWidth: 1, borderColor: accent.roseBorder, backgroundColor: accent.roseBg, borderRadius: 16 }}>
                     <View className="flex-row items-start gap-3 mb-3">
-                      <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: "rgba(244,63,94,0.15)", alignItems: "center", justifyContent: "center" }}>
-                        <MaterialCommunityIcons name="lightning-bolt" size={18} color={ACCENT.rose} />
+                      <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: accent.roseBg, alignItems: "center", justifyContent: "center" }}>
+                        <MaterialCommunityIcons name="lightning-bolt" size={18} color={accent.rose} />
                       </View>
                       <View className="flex-1">
                         <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 15, marginBottom: 2 }}>
@@ -610,7 +605,7 @@ export default function FastScreen() {
                       "Your fasting streak for today is lost",
                     ].map((item, i) => (
                       <View key={i} className="flex-row items-center gap-2 mb-2" style={{ marginLeft: 4 }}>
-                        <View style={{ width: 5, height: 5, borderRadius: 2.5, backgroundColor: ACCENT.rose }} />
+                        <View style={{ width: 5, height: 5, borderRadius: 2.5, backgroundColor: accent.rose }} />
                         <Text style={{ color: c.textSecondary, fontFamily: "Inter_400Regular", fontSize: 12 }}>
                           {item}
                         </Text>
@@ -642,14 +637,14 @@ export default function FastScreen() {
                       <Text style={{ color: c.textMuted, fontFamily: "Inter_700Bold" }}>Break Fast</Text>
                     </Pressable>
                   </View>
-                </Pressable>
+                </GlassSheet>
               </Pressable>
             </Modal>
 
             {/* Weight Prompt Modal */}
-            <Modal visible={showWeightPrompt} transparent animationType="slide" onRequestClose={() => setShowWeightPrompt(false)}>
+            <Modal visible={showWeightPrompt} transparent animationType="fade" onRequestClose={() => setShowWeightPrompt(false)}>
               <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowWeightPrompt(false)}>
-                <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+                <GlassSheet className="p-6">
                   <View className="items-center mb-4">
                     <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: accent.limeBg, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                       <MaterialCommunityIcons name="scale-bathroom" size={24} color={accent.lime} />
@@ -678,14 +673,14 @@ export default function FastScreen() {
                       <Text style={{ color: c.textMuted, fontFamily: "Inter_700Bold" }}>Skip</Text>
                     </Pressable>
                   </View>
-                </Pressable>
+                </GlassSheet>
               </Pressable>
             </Modal>
 
             {/* End Session Confirmation */}
-            <Modal visible={showEndConfirm} transparent animationType="slide" onRequestClose={() => setShowEndConfirm(false)}>
+            <Modal visible={showEndConfirm} transparent animationType="fade" onRequestClose={() => setShowEndConfirm(false)}>
               <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowEndConfirm(false)}>
-                <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+                <GlassSheet className="p-6">
                   <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
                     End Eating Window?
                   </Text>
@@ -703,10 +698,10 @@ export default function FastScreen() {
                       <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold" }}>End Eating Window</Text>
                     </Pressable>
                   </View>
-                  <Pressable onPress={confirmDiscardSession} className="w-full py-3 items-center" style={{ backgroundColor: ACCENT.roseBg, borderWidth: 1, borderColor: ACCENT.roseBorder }}>
-                    <Text style={{ color: ACCENT.rose, fontFamily: "Inter_700Bold", fontSize: 13 }}>Discard Fast</Text>
+                  <Pressable onPress={confirmDiscardSession} className="w-full py-3 items-center" style={{ backgroundColor: accent.roseBg, borderWidth: 1, borderColor: accent.roseBorder }}>
+                    <Text style={{ color: accent.rose, fontFamily: "Inter_700Bold", fontSize: 13 }}>Discard Fast</Text>
                   </Pressable>
-                </Pressable>
+                </GlassSheet>
               </Pressable>
             </Modal>
 
@@ -751,6 +746,7 @@ export default function FastScreen() {
               <View className="flex-row gap-3">
                 {MOODS.map((m) => {
                   const isSelected = checkInMood === m.value;
+                  const moodColor = accent[m.tone];
                   return (
                     <Pressable
                       key={m.value}
@@ -761,10 +757,10 @@ export default function FastScreen() {
                       <MaterialCommunityIcons
                         name={m.icon as any}
                         size={28}
-                        color={isSelected ? m.color : c.textMuted}
+                        color={isSelected ? moodColor : c.textMuted}
                       />
                       <Text
-                        style={{ color: isSelected ? m.color : c.textMuted, fontFamily: isSelected ? "SpaceGrotesk_700Bold" : "Inter_400Regular", fontSize: 10, marginTop: 8 }}
+                        style={{ color: isSelected ? moodColor : c.textMuted, fontFamily: isSelected ? "SpaceGrotesk_700Bold" : "Inter_400Regular", fontSize: 10, marginTop: 8 }}
                       >
                         {m.label}
                       </Text>
@@ -810,7 +806,7 @@ export default function FastScreen() {
 
         {/* Previous Fasts + Calendar */}
         <PreviousFasts sessions={pastSessions} fastingHours={fastingHours} onDelete={deleteFast} />
-      </ScrollView>
+      </Animated.ScrollView>
 
       <CustomScheduleModal
         visible={showCustomModal}
@@ -825,9 +821,9 @@ export default function FastScreen() {
       />
 
       {/* Fast Complete Celebration */}
-      <Modal visible={showFastComplete} transparent animationType="slide" onRequestClose={() => setShowFastComplete(false)}>
+      <Modal visible={showFastComplete} transparent animationType="fade" onRequestClose={() => setShowFastComplete(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowFastComplete(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <View className="items-center mb-4">
               <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: accent.limeBg, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <MaterialCommunityIcons name="trophy" size={28} color={accent.lime} />
@@ -865,17 +861,17 @@ export default function FastScreen() {
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_700Bold", fontSize: 15 }}>Keep Fasting</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Session Complete Celebration */}
-      <Modal visible={showSessionComplete} transparent animationType="slide" onRequestClose={() => setShowSessionComplete(false)}>
+      <Modal visible={showSessionComplete} transparent animationType="fade" onRequestClose={() => setShowSessionComplete(false)}>
         <ConfettiCanvas ref={confettiRef} />
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowSessionComplete(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <View className="items-center mb-5">
-              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(195,244,0,0.15)", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
+              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: accent.limeBg, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <MaterialCommunityIcons name="trophy" size={28} color={accent.lime} />
               </View>
               <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 22 }}>Session Complete!</Text>
@@ -927,18 +923,18 @@ export default function FastScreen() {
               className="py-4 items-center"
               style={{ backgroundColor: accent.lime }}
             >
-              <Text style={{ color: "#1a2e00", fontFamily: "Inter_700Bold", fontSize: 16 }}>Done</Text>
+              <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold", fontSize: 16 }}>Done</Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Eat Complete Celebration */}
-      <Modal visible={showEatComplete} transparent animationType="slide" onRequestClose={() => setShowEatComplete(false)}>
+      <Modal visible={showEatComplete} transparent animationType="fade" onRequestClose={() => setShowEatComplete(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowEatComplete(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <View className="items-center mb-5">
-              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: "rgba(0,218,243,0.15)", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
+              <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: accent.cyanBg, alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
                 <MaterialCommunityIcons name="check-circle" size={28} color={accent.cyan} />
               </View>
               <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 22 }}>Eating Window Complete!</Text>
@@ -963,14 +959,14 @@ export default function FastScreen() {
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_700Bold", fontSize: 15 }}>Keep Eating</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Set Start Time Picker (before starting fast) */}
-      <Modal visible={showStartTimePicker} transparent animationType="slide" onRequestClose={() => setShowStartTimePicker(false)}>
+      <Modal visible={showStartTimePicker} transparent animationType="fade" onRequestClose={() => setShowStartTimePicker(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowStartTimePicker(false)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setShowStartTimePicker(false)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -1064,14 +1060,14 @@ export default function FastScreen() {
                 {formatStartLabel((() => { const d = new Date(startPickerDate); d.setHours(startPickerHour, startPickerMinute, 0, 0); return d; })())}
               </Text>
             </Pressable>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
       {/* Edit Start Time Picker (during active fast) */}
-      <Modal visible={showEditTimePicker} transparent animationType="slide" onRequestClose={() => setShowEditTimePicker(false)}>
+      <Modal visible={showEditTimePicker} transparent animationType="fade" onRequestClose={() => setShowEditTimePicker(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowEditTimePicker(false)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setShowEditTimePicker(false)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15 }}>Cancel</Text>
@@ -1155,7 +1151,7 @@ export default function FastScreen() {
             <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 15, textAlign: "center" }}>
               {editPickerDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
             </Text>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </SafeAreaView>

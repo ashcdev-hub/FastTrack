@@ -1,4 +1,4 @@
-# FastTrack — Google Stitch Redesign
+# FastTrack: Google Stitch Redesign
 
 > **Historical document**: This file documents the initial Stitch-to-production redesign process.
 > Some references (e.g., Plus Jakarta Sans → Inter + Space Grotesk, component structure changes)
@@ -68,8 +68,8 @@ inverse-on-surface:          #313030
 |-------|------|------|--------|--------|----------------|
 | display-lg | Inter | 48px | 56px | 700 | -0.02em |
 | headline-lg | Inter | 32px | 40px | 700 | -0.01em |
-| headline-lg-mobile | Inter | 28px | 34px | 700 | — |
-| body-md | Inter | 16px | 24px | 400 | — |
+| headline-lg-mobile | Inter | 28px | 34px | 700 |: |
+| body-md | Inter | 16px | 24px | 400 |: |
 | stats-xl | Space Grotesk | 40px | 40px | 600 | -0.04em |
 | label-caps | Space Grotesk | 12px | 16px | 700 | 0.1em |
 
@@ -140,7 +140,7 @@ Mapping (Stitch icon name → MaterialCommunityIcons name):
 
 ## Screen-by-Screen Changes
 
-### 1. Home Screen (Fast Tab) — `app/(tabs)/index.tsx`
+### 1. Home Screen (Fast Tab): `app/(tabs)/index.tsx`
 
 **Header:**
 - Fixed top bar with avatar circle (32px) + "FastTrack" title + notifications bell icon
@@ -165,7 +165,7 @@ Mapping (Stitch icon name → MaterialCommunityIcons name):
 3. **Hydration Section**
    - Label caps "HYDRATION" + "1750 / 3000 ml" right-aligned
    - Glass panel card:
-     - Bottle preset buttons (250ml, 500ml, 750ml) — horizontal scroll
+     - Bottle preset buttons (250ml, 500ml, 750ml), horizontal scroll
      - "Add Water" full-width button (bg-primary-fixed, text-on-primary-fixed)
 
 4. **Daily Macros Section**
@@ -184,7 +184,7 @@ Mapping (Stitch icon name → MaterialCommunityIcons name):
 - Inactive tabs: opacity-60
 - bg-background/80 backdrop-blur-xl, border-t border-surface-variant/20
 
-### 2. Fast Tab (Timer) — `app/(tabs)/index.tsx` (integrated with Home)
+### 2. Fast Tab (Timer): `app/(tabs)/index.tsx` (integrated with Home)
 
 Actually, the Stitch design merges Fast tab into the dashboard. The existing timer is combined with the home screen.
 
@@ -198,7 +198,7 @@ Actually, the Stitch design merges Fast tab into the dashboard. The existing tim
 - Schedule preset selector (horizontal tabs: 14:10, 16:8, 18:6, 20:4, OMAD)
 - Insights mini-card (gradient border, progress bar)
 
-### 3. Workouts Tab — `app/(tabs)/workouts.tsx`
+### 3. Workouts Tab: `app/(tabs)/workouts.tsx`
 
 **Changes:**
 - "SESSION ACTIVE" label caps + "Daily Burn" heading
@@ -219,7 +219,7 @@ bg-surface-container-high, rounded, p-1
 + button (touch-target square, hover effect)
 ```
 
-### 4. Log/Food Tab — `app/(tabs)/log-food.tsx`
+### 4. Log/Food Tab: `app/(tabs)/log-food.tsx`
 
 **Changes:**
 - Search bar with leading magnify icon + barcode scanner button
@@ -232,60 +232,60 @@ bg-surface-container-high, rounded, p-1
   - 3 bottle presets (250ml, 500ml, 750ml)
 - Recent food logs with thumbnails
 
-### 5. Profile/Me Tab — `app/(tabs)/profile.tsx`
+### 5. Profile/Me Tab: `app/(tabs)/profile.tsx`
 
 Extend the same design language:
 - Glass panel cards
 - Same color/typography tokens
 - Updated icon mapping
 
-### 6. Bottom Tab Nav — `app/(tabs)/_layout.tsx`
+### 6. Bottom Tab Nav: `app/(tabs)/_layout.tsx`
 
 Replace Hugeicons with MaterialCommunityIcons.
 5 tabs: Home (view-dashboard), Fast (timer-outline), Workout (dumbbell), Food (food-apple), Profile (account-circle-outline).
 Active: filled variation + bold tab label.
 
-### 7. Settings — `app/settings.tsx`
+### 7. Settings: `app/settings.tsx`
 
 Update to use new color/typography tokens.
 
 ## Files to Modify
 
 ### Core Configuration
-- `tailwind.config.js` — add new color tokens, font families, spacing, border radius
-- `global.css` — add glass-panel class, progress ring styles
-- `lib/theme-colors.ts` — complete overhaul to Stitch palette (dark theme only or both)
+- `tailwind.config.js`, add new color tokens, font families, spacing, border radius
+- `global.css`, add glass-panel class, progress ring styles
+- `lib/theme-colors.ts`, complete overhaul to Stitch palette (dark theme only or both)
 
 ### Fonts
-- `app/_layout.tsx` — replace font loading (PlusJakartaSans → Inter + Space Grotesk)
+- `app/_layout.tsx`, replace font loading (PlusJakartaSans → Inter + Space Grotesk)
 
 ### Icons
 - Remove `@hugeicons/core-free-icons`, `@hugeicons/react-native` from package.json
 - Install `@expo/vector-icons` (bundled but need import changes)
 
 ### Components (New/Modified)
-- Create `components/GlassPanel.tsx` — reusable glass card wrapper
-- Create `components/ProgressRing.tsx` — SVG progress ring component
-- Create `components/StepperControl.tsx` — +/- stepper for workouts
-- Modify `components/WaterTracker.tsx` — match Stitch design (bottle presets, accent border)
-- Modify `components/FastingTimer.tsx` — update styling
-- Modify `components/CheckInPanel.tsx` — 3-mood grid (Stitch) vs 5-mood row (current)
-- Modify `components/MacroProgress.tsx` — 2x2 grid with rings
-- Modify `components/AppHeader.tsx` — fixed top bar with avatar
-- Modify `components/ExercisePanel.tsx` — update styling
-- Modify `components/PreviousFasts.tsx` — update styling
-- Modify `components/WeeklyStats.tsx` — update styling
-- Modify `components/FastingAchievements.tsx` — update styling
-- Modify `components/WeightChart.tsx` — update styling
-- Modify `components/WeightTracker.tsx` — update styling
+- Create `components/GlassPanel.tsx`, reusable glass card wrapper
+- Create `components/ProgressRing.tsx`, SVG progress ring component
+- Create `components/StepperControl.tsx`, +/- stepper for workouts
+- Modify `components/WaterTracker.tsx`, match Stitch design (bottle presets, accent border)
+- Modify `components/FastingTimer.tsx`, update styling
+- Modify `components/CheckInPanel.tsx`, 3-mood grid (Stitch) vs 5-mood row (current)
+- Modify `components/MacroProgress.tsx`, 2x2 grid with rings
+- Modify `components/AppHeader.tsx`, fixed top bar with avatar
+- Modify `components/ExercisePanel.tsx`, update styling
+- Modify `components/PreviousFasts.tsx`, update styling
+- Modify `components/WeeklyStats.tsx`, update styling
+- Modify `components/FastingAchievements.tsx`, update styling
+- Modify `components/WeightChart.tsx`, update styling
+- Modify `components/WeightTracker.tsx`, update styling
 
 ### Screens
-- `app/(tabs)/_layout.tsx` — new tab bar design, MaterialCommunityIcons
-- `app/(tabs)/index.tsx` — complete redesign
-- `app/(tabs)/workouts.tsx` — complete redesign
-- `app/(tabs)/log-food.tsx` — complete redesign
-- `app/(tabs)/profile.tsx` — update styling
-- `app/_layout.tsx` — new fonts
+- `app/(tabs)/_layout.tsx`, new tab bar design, MaterialCommunityIcons
+- `app/(tabs)/index.tsx`, complete redesign
+- `app/(tabs)/workouts.tsx`, complete redesign
+- `app/(tabs)/log-food.tsx`, complete redesign
+- `app/(tabs)/profile.tsx`, update styling
+- `app/_layout.tsx`, new fonts
 
 ## Implementation Order
 

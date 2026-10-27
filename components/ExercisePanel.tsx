@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { EditGoalModal } from "@/components/EditGoalModal";
 import { GlassPanel } from "@/components/GlassPanel";
 import { WorkoutIcon } from "@/components/WorkoutIcon";
@@ -88,7 +89,7 @@ export function ExercisePanel({
       </View>
 
       {/* Progress Bar */}
-      <View className="w-full h-1 rounded-full overflow-hidden mb-6" style={{ backgroundColor: "rgba(53,53,52,0.3)" }}>
+      <View className="w-full h-1 rounded-full overflow-hidden mb-6" style={{ backgroundColor: c.progressTrack }}>
         <View
           className="h-full rounded-full"
           style={{ width: `${progress * 100}%`, backgroundColor: isGoalMet ? accent.cyan : accent.lime }}
@@ -126,7 +127,7 @@ export function ExercisePanel({
       {/* Log Confirmation Modal */}
       <Modal visible={confirmRep !== null} transparent animationType="fade" onRequestClose={() => setConfirmRep(null)}>
         <Pressable className="flex-1 justify-center" style={{ backgroundColor: c.overlay }} onPress={() => setConfirmRep(null)}>
-          <Pressable onStartShouldSetResponder={() => true} className="mx-8 p-6 rounded-2xl" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="mx-8 p-6" floating={false}>
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 4 }}>
               Log {confirmRep} {goal.exercise_type}?
             </Text>
@@ -141,7 +142,7 @@ export function ExercisePanel({
                 <Text style={{ color: c.textOnAccent, fontFamily: "Inter_700Bold", fontSize: 16 }}>Log Set</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 
@@ -176,9 +177,9 @@ export function ExercisePanel({
       </View>
 
       {/* Delete Confirmation Modal */}
-      <Modal visible={showDeleteConfirm} transparent animationType="slide" onRequestClose={() => setShowDeleteConfirm(false)}>
+      <Modal visible={showDeleteConfirm} transparent animationType="fade" onRequestClose={() => setShowDeleteConfirm(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowDeleteConfirm(false)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
               {onRemoveFromGroup ? `Remove ${goal.exercise_type} from this group?` : "Remove this exercise?"}
             </Text>
@@ -198,14 +199,14 @@ export function ExercisePanel({
                   setShowDeleteConfirm(false);
                 }}
                 className="flex-1 py-3.5 items-center"
-                style={{ backgroundColor: ACCENT.rose }}
+                style={{ backgroundColor: accent.rose }}
               >
                 <Text style={{ color: c.textOnDark, fontFamily: "Inter_700Bold" }}>
                   {onRemoveFromGroup ? "Remove from Group" : "Remove"}
                 </Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
 

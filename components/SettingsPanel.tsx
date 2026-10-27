@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Pressable, View, Text, TextInput, ScrollView, Switch, Modal, LayoutAnimation, Platform, UIManager } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useProfile } from "@/hooks/useProfile";
 import { useGoalStore } from "@/store/useGoalStore";
@@ -7,7 +8,7 @@ import { useThemeStore } from "@/lib/theme-store";
 import { useToast } from "@/hooks/useToast";
 import { Toast } from "@/components/Toast";
 import { GlassPanel } from "@/components/GlassPanel";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { router } from "expo-router";
 import { cancelAllNotifications, scheduleDailyFastReminder, scheduleDailyNotification } from "@/lib/notifications";
 import { DEFAULT_UNITS, displayWeight, displayHeight, weightUnitLabel, heightUnitLabel, parseWeightInput } from "@/lib/units";
@@ -30,7 +31,7 @@ export function SettingsPanel({ userId, initialExpand }: SettingsPanelProps) {
     updateEmail,
     updateTrackerPreferences,
   } = useProfile(userId);
-  const { mode, setMode, theme } = useThemeStore();
+  const { theme } = useThemeStore();
   const { enabled } = useTrackerStore();
   const { waterGoalMl, updateGoals } = useGoalStore();
   const c = getThemeColors(theme);
@@ -188,7 +189,7 @@ export function SettingsPanel({ userId, initialExpand }: SettingsPanelProps) {
       ? { bg: accent.limeBg, text: accent.lime }
       : bmiCategory === "Overweight"
         ? { bg: accent.amberBg, text: accent.amber }
-        : { bg: ACCENT.roseBg, text: ACCENT.rose }
+        : { bg: accent.roseBg, text: accent.rose }
     : null;
 
   const inputStyle = {
@@ -614,44 +615,10 @@ export function SettingsPanel({ userId, initialExpand }: SettingsPanelProps) {
         ))}
       </SectionCard>
 
-      <SectionCard section="appearance" title="Appearance">
-        <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular" }} className="text-xs mb-3">
-          Choose your preferred appearance. System follows your device settings.
-        </Text>
-        <View className="flex-row gap-2">
-          {[
-            { id: "system" as const, label: "System", icon: "theme-light-dark" },
-            { id: "dark" as const, label: "Dark", icon: "weather-night" },
-            { id: "light" as const, label: "Light", icon: "weather-sunny" },
-          ].map((option) => {
-            const isActive = mode === option.id;
-            return (
-              <Pressable
-                key={option.id}
-                onPress={() => setMode(option.id)}
-                className="flex-1 py-3 items-center"
-                style={{ backgroundColor: isActive ? accent.lime : c.buttonBg }}
-              >
-                <MaterialCommunityIcons name={option.icon as any} size={20} color={isActive ? c.textOnAccent : c.textSecondary} />
-                <Text
-                  className="text-xs mt-1"
-                  style={{
-                    color: isActive ? c.textOnAccent : c.textSecondary,
-                    fontFamily: "SpaceGrotesk_600SemiBold",
-                  }}
-                >
-                  {option.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </SectionCard>
-
       {/* Time Picker Modal */}
-      <Modal visible={showTimePicker} transparent animationType="slide" onRequestClose={() => setShowTimePicker(false)}>
+      <Modal visible={showTimePicker} transparent animationType="fade" onRequestClose={() => setShowTimePicker(false)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setShowTimePicker(false)}>
-          <Pressable className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }} onStartShouldSetResponder={() => true}>
+          <GlassSheet className="p-6">
             <View className="flex-row justify-between items-center mb-4">
               <Pressable onPress={() => setShowTimePicker(false)}>
                 <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 14 }}>Cancel</Text>
@@ -694,7 +661,7 @@ export function SettingsPanel({ userId, initialExpand }: SettingsPanelProps) {
                 </ScrollView>
               </View>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </View>

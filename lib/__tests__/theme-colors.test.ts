@@ -1,4 +1,4 @@
-import { getThemeColors, ACCENT, getMealColors } from "../theme-colors";
+import { getThemeColors, getAccentColors, ACCENT, getMealColors } from "../theme-colors";
 
 const EXPECTED_KEYS = [
   "bg",
@@ -24,59 +24,37 @@ const EXPECTED_KEYS = [
   "overlay",
 ];
 
+const luminance = (hex: string) => {
+  const h = hex.replace("#", "");
+  const channels = [0, 2, 4].map((i) => parseInt(h.substring(i, i + 2), 16) / 255);
+  return channels.reduce((sum, c) => sum + (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)), 0) / 3;
+};
+
 describe("getThemeColors", () => {
-  test("dark theme returns an object with all expected keys", () => {
-    const colors = getThemeColors("dark");
+  test("returns an object with all expected keys", () => {
+    const colors = getThemeColors();
     for (const key of EXPECTED_KEYS) {
       expect(colors).toHaveProperty(key);
       expect(colors[key as keyof typeof colors]).toBeTruthy();
     }
   });
 
-  test("light theme returns an object with all expected keys", () => {
-    const colors = getThemeColors("light");
-    for (const key of EXPECTED_KEYS) {
-      expect(colors).toHaveProperty(key);
-      expect(colors[key as keyof typeof colors]).toBeTruthy();
-    }
+  test("is dark-only — the default is the dark palette", () => {
+    expect(getThemeColors()).toEqual(getThemeColors("dark"));
   });
 
-  test("dark and light themes return different backgrounds", () => {
-    const dark = getThemeColors("dark");
-    const light = getThemeColors("light");
-    expect(dark.bg).not.toBe(light.bg);
+  test("background is dark", () => {
+    expect(luminance(getThemeColors().bg)).toBeLessThan(0.05);
   });
 
-  test("dark and light themes return different text colors", () => {
-    const dark = getThemeColors("dark");
-    const light = getThemeColors("light");
-    expect(dark.text).not.toBe(light.text);
+  test("primary text is light", () => {
+    expect(luminance(getThemeColors().text)).toBeGreaterThan(0.8);
   });
+});
 
-  test("dark background is dark (low hex value)", () => {
-    const dark = getThemeColors("dark");
-    // #0C0C0E — R=12, G=12, B=14 — all low
-    expect(dark.bg.toLowerCase()).toBe("#0c0c0e");
-  });
-
-  test("light background is light (high hex value)", () => {
-    const light = getThemeColors("light");
-    // #F6F4EF — all high
-    expect(light.bg.toLowerCase()).toBe("#f6f4ef");
-  });
-
-  test("textOnAccent and textOnDark are the same in both themes (constants)", () => {
-    const dark = getThemeColors("dark");
-    const light = getThemeColors("light");
-    expect(dark.textOnAccent).toBe(light.textOnAccent);
-    expect(dark.textOnDark).toBe(light.textOnDark);
-  });
-
-  test("overlay is a semi-transparent black regardless of theme", () => {
-    const dark = getThemeColors("dark");
-    const light = getThemeColors("light");
-    expect(dark.overlay).toBe("rgba(0,0,0,0.5)");
-    expect(light.overlay).toBe("rgba(0,0,0,0.5)");
+describe("getAccentColors", () => {
+  test("returns the dark accent palette", () => {
+    expect(getAccentColors()).toEqual(ACCENT);
   });
 });
 
@@ -93,7 +71,7 @@ describe("ACCENT palette", () => {
   });
 
   test("all accent values are non-empty strings", () => {
-    for (const [key, value] of Object.entries(ACCENT)) {
+    for (const [, value] of Object.entries(ACCENT)) {
       expect(typeof value).toBe("string");
       expect(value).toBeTruthy();
     }
@@ -110,17 +88,12 @@ describe("ACCENT palette", () => {
 
 describe("getMealColors", () => {
   test("contains all 5 meal types", () => {
-    const mc = getMealColors("dark");
-    expect(mc).toHaveProperty("breakfast");
-    expect(mc).toHaveProperty("lunch");
-    expect(mc).toHaveProperty("dinner");
-    expect(mc).toHaveProperty("snack");
-    expect(mc).toHaveProperty("other");
+    const colors = getMealColors();
+    expect(Object.keys(colors).sort()).toEqual(["breakfast", "dinner", "lunch", "other", "snack"]);
   });
 
   test("breakfast and dinner reuse accent colors", () => {
-    const mc = getMealColors("dark");
-    expect(mc.breakfast).toBe(ACCENT.coral);
-    expect(mc.dinner).toBe(ACCENT.sky);
+    expect(getMealColors().breakfast).toBe(ACCENT.coral);
+    expect(getMealColors().dinner).toBe(ACCENT.sky);
   });
 });

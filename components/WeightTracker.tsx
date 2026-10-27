@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Pressable, View, Text, TextInput, Modal } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { useToast } from "@/hooks/useToast";
 import { Toast } from "@/components/Toast";
 import { displayWeight, displayWeightChange, weightUnitLabel, parseWeightInput, DEFAULT_UNITS } from "@/lib/units";
@@ -60,7 +61,7 @@ export function WeightTracker({ entries, currentWeight, weightChange, onAddWeigh
         </View>
         {weightChange !== null && weightChange !== 0 && (
           <View className="items-end">
-            <Text style={{ color: weightChange < 0 ? accent.lime : ACCENT.rose, fontFamily: "SpaceGrotesk_600SemiBold" }} className="text-lg">
+            <Text style={{ color: weightChange < 0 ? accent.lime : accent.rose, fontFamily: "SpaceGrotesk_600SemiBold" }} className="text-lg">
               {weightChange < 0 ? "↓" : "↑"} {displayWeightChange(weightChange, unitPrefs)} {unitLabel}
             </Text>
             <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular" }} className="text-xs">this month</Text>
@@ -136,9 +137,9 @@ export function WeightTracker({ entries, currentWeight, weightChange, onAddWeigh
         </View>
       )}
       {/* Delete Confirmation Modal */}
-      <Modal visible={deleteTarget !== null} transparent animationType="slide" onRequestClose={() => setDeleteTarget(null)}>
+      <Modal visible={deleteTarget !== null} transparent animationType="fade" onRequestClose={() => setDeleteTarget(null)}>
         <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={() => setDeleteTarget(null)}>
-          <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+          <GlassSheet className="p-6">
             <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 20, marginBottom: 8 }}>
               Delete this entry?
             </Text>
@@ -149,11 +150,11 @@ export function WeightTracker({ entries, currentWeight, weightChange, onAddWeigh
               <Pressable onPress={() => setDeleteTarget(null)} className="flex-1 py-3.5 rounded-xl items-center" style={{ backgroundColor: c.buttonBg }}>
                 <Text style={{ color: c.text, fontFamily: "Inter_700Bold" }}>Cancel</Text>
               </Pressable>
-              <Pressable onPress={confirmDelete} className="flex-1 py-3.5 rounded-xl items-center" style={{ backgroundColor: ACCENT.rose }}>
+              <Pressable onPress={confirmDelete} className="flex-1 py-3.5 rounded-xl items-center" style={{ backgroundColor: accent.rose }}>
                 <Text style={{ color: c.textOnDark, fontFamily: "Inter_700Bold" }}>Delete</Text>
               </Pressable>
             </View>
-          </Pressable>
+          </GlassSheet>
         </Pressable>
       </Modal>
     </View>

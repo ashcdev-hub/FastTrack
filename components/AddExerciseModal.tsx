@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Pressable, View, Text, TextInput, Modal, ScrollView } from "react-native";
+import { GlassSheet } from "@/components/GlassSheet";
 import { useThemeStore } from "@/lib/theme-store";
 import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
 import { WorkoutIcon } from "@/components/WorkoutIcon";
@@ -30,8 +31,8 @@ export function AddExerciseModal({ visible, onClose, onAdd, disabledGoals, onRei
   }, [exerciseType]);
 
   const iconColor = (anchor: string) => (selectedIcon === anchor ? accent.lime : c.textMuted);
-  const iconBg = (anchor: string) => (selectedIcon === anchor ? "rgba(195,244,0,0.12)" : "transparent");
-  const iconBorder = (anchor: string) => (selectedIcon === anchor ? accent.limeBorder : "rgba(255,255,255,0.06)");
+  const iconBg = (anchor: string) => (selectedIcon === anchor ? accent.limeBg : "transparent");
+  const iconBorder = (anchor: string) => (selectedIcon === anchor ? accent.limeBorder : c.divider);
 
   const handleAdd = () => {
     if (!exerciseType.trim()) return;
@@ -47,9 +48,9 @@ export function AddExerciseModal({ visible, onClose, onAdd, disabledGoals, onRei
   const inputStyle = { backgroundColor: c.inputBg, color: c.text, fontFamily: "Inter_400Regular" as const };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: c.overlay }} onPress={onClose}>
-        <Pressable onStartShouldSetResponder={() => true} className="rounded-t-3xl p-6" style={{ backgroundColor: c.elevated }}>
+        <GlassSheet className="p-6">
           <View className="flex-row justify-between items-center mb-6">
             <Pressable onPress={onClose}>
               <Text style={{ color: c.textSecondary, fontFamily: "Inter_400Regular" }}>Cancel</Text>
@@ -121,7 +122,7 @@ export function AddExerciseModal({ visible, onClose, onAdd, disabledGoals, onRei
               Add Exercise
             </Text>
           </Pressable>
-        </Pressable>
+        </GlassSheet>
       </Pressable>
     </Modal>
   );

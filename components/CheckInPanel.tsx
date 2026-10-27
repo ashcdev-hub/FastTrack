@@ -2,15 +2,15 @@ import React, { useState } from "react";
 import { Pressable, View, Text, TextInput } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { GlassPanel } from "@/components/GlassPanel";
 
 const MOODS = [
-  { value: 1, label: "Terrible", icon: "emoticon-sad-outline" as const, color: ACCENT.rose },
-  { value: 2, label: "Bad", icon: "emoticon-sad" as const, color: ACCENT.coral },
-  { value: 3, label: "Okay", icon: "emoticon-neutral" as const, color: ACCENT.amber },
-  { value: 4, label: "Good", icon: "emoticon-happy-outline" as const, color: ACCENT.lime },
-  { value: 5, label: "Great", icon: "emoticon-happy" as const, color: ACCENT.cyan },
+  { value: 1, label: "Terrible", icon: "emoticon-sad-outline" as const, tone: "rose" as const },
+  { value: 2, label: "Bad", icon: "emoticon-sad" as const, tone: "coral" as const },
+  { value: 3, label: "Okay", icon: "emoticon-neutral" as const, tone: "amber" as const },
+  { value: 4, label: "Good", icon: "emoticon-happy-outline" as const, tone: "lime" as const },
+  { value: 5, label: "Great", icon: "emoticon-happy" as const, tone: "cyan" as const },
 ];
 
 type CheckInPanelProps = {
@@ -22,8 +22,7 @@ export function CheckInPanel({ phase, onSubmit }: CheckInPanelProps) {
   const { theme } = useThemeStore();
   const c = getThemeColors(theme);
   const accent = getAccentColors(theme);
-// accent defined below
-// accent defined below
+  const moods = MOODS.map((m) => ({ ...m, color: accent[m.tone] }));
   const [selectedMood, setSelectedMood] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -37,12 +36,12 @@ export function CheckInPanel({ phase, onSubmit }: CheckInPanelProps) {
     setTimeout(() => setSubmitted(false), 2000);
   };
 
-  const selectedMoodData = MOODS.find((m) => m.value === selectedMood);
+  const selectedMoodData = moods.find((m) => m.value === selectedMood);
 
   if (submitted) {
     return (
-      <View className="p-4" style={{ backgroundColor: ACCENT.limeBg, borderWidth: 1, borderColor: ACCENT.limeBorder }}>
-        <Text style={{ color: ACCENT.lime, fontFamily: "Inter_700Bold", textAlign: "center" }}>
+      <View className="p-4" style={{ backgroundColor: accent.limeBg, borderWidth: 1, borderColor: accent.limeBorder }}>
+        <Text style={{ color: accent.lime, fontFamily: "Inter_700Bold", textAlign: "center" }}>
           Check-in saved
         </Text>
       </View>
@@ -56,7 +55,7 @@ export function CheckInPanel({ phase, onSubmit }: CheckInPanelProps) {
       </Text>
 
       <View className="flex-row justify-between mb-4">
-        {MOODS.map((m) => {
+        {moods.map((m) => {
           const isSelected = selectedMood === m.value;
           return (
             <Pressable
@@ -116,7 +115,7 @@ export function CheckInPanel({ phase, onSubmit }: CheckInPanelProps) {
           style={{
             padding: 12,
             borderRadius: 12,
-            backgroundColor: selectedMood !== null ? selectedMoodData?.color ?? ACCENT.lime : c.cardBgAlt,
+            backgroundColor: selectedMood !== null ? selectedMoodData?.color ?? accent.lime : c.cardBgAlt,
           }}
           accessibilityRole="button"
           accessibilityLabel="Submit check-in"

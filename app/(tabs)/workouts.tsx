@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Pressable, View, Text, ScrollView, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated from "react-native-reanimated";
+import { useTabBarAutoHide } from "@/hooks/useTabBarAutoHide";
+import { TAB_CONTENT_BOTTOM } from "@/lib/tab-bar";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
@@ -9,7 +12,7 @@ import { useWorkoutLog } from "@/hooks/useWorkoutLog";
 import { useWorkoutTrends } from "@/hooks/useWorkoutTrends";
 import { useWorkoutGroups } from "@/hooks/useWorkoutGroups";
 import { useThemeStore } from "@/lib/theme-store";
-import { getThemeColors, ACCENT, getAccentColors } from "@/lib/theme-colors";
+import { getThemeColors, getAccentColors } from "@/lib/theme-colors";
 import { ExercisePanel } from "@/components/ExercisePanel";
 import { GlassPanel } from "@/components/GlassPanel";
 import { AddExerciseModal } from "@/components/AddExerciseModal";
@@ -134,15 +137,18 @@ export default function WorkoutsScreen() {
 
   const scrollRef = useRef<ScrollView>(null);
   useScrollToTop(scrollRef as any);
+  const { onScroll } = useTabBarAutoHide();
 
   return (
     <SafeAreaView className="flex-1" style={{ backgroundColor: c.bg }}>
       <AmbientBackground />
       <FastTrackHeader />
 
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: 85, paddingHorizontal: 20, paddingTop: 24 }}
+      <Animated.ScrollView
+        ref={scrollRef as any}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={{ paddingBottom: TAB_CONTENT_BOTTOM, paddingHorizontal: 20, paddingTop: 24 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Workout Pulse Header */}
@@ -292,7 +298,7 @@ export default function WorkoutsScreen() {
         <Pressable
           onPress={() => setShowAddModal(true)}
           className="w-full border-2 border-dashed py-8 flex-col items-center justify-center gap-2 mb-section-gap"
-          style={{ borderColor: "rgba(68,73,51,0.4)" }}
+          style={{ borderColor: c.cardBorder }}
         >
           <MaterialCommunityIcons name="plus-circle-outline" size={28} color={accent.lime} />
           <Text style={{ color: c.textMuted, fontFamily: "SpaceGrotesk_700Bold", fontSize: 12, letterSpacing: 1, textTransform: "uppercase" }}>
@@ -335,7 +341,7 @@ export default function WorkoutsScreen() {
             </View>
           </GlassPanel>
         )}
-      </ScrollView>
+      </Animated.ScrollView>
 
       <LogSetModal visible={showLogModal} goal={selectedGoal} weightKg={profile?.weight_kg ?? null} onClose={() => setShowLogModal(false)} onLog={handleLog} />
       <AddExerciseModal visible={showAddModal} onClose={() => setShowAddModal(false)} onAdd={handleAddExercise} disabledGoals={disabledGoals} onReinstate={handleReinstate} />
