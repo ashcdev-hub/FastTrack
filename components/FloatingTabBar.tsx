@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { AppState, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import * as Haptics from "expo-haptics";
+import { AppState, Keyboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";import * as Haptics from "expo-haptics";
 import Animated, {
   runOnJS,
   useAnimatedReaction,
@@ -96,7 +95,7 @@ export function FloatingTabBar({ state, navigation, insets }: BottomTabBarProps)
       pointerEvents="box-none"
       style={[
         styles.host,
-        { paddingBottom: insets.bottom + TAB_BAR_BOTTOM_GAP, paddingHorizontal: TAB_BAR_H_MARGIN },
+        { paddingBottom: Math.max(insets.bottom - 8, 0) + TAB_BAR_BOTTOM_GAP, paddingHorizontal: TAB_BAR_H_MARGIN },
       ]}
     >
       <Animated.View
@@ -143,43 +142,49 @@ export function FloatingTabBar({ state, navigation, insets }: BottomTabBarProps)
               };
 
               return (
-                <Pressable
-                  key={name}
-                  onPress={handlePress}
-                  onLongPress={handleLongPress}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: focused }}
-                  accessibilityLabel={config.label}
-                  style={({ pressed }) => [
-                    styles.item,
-                    focused && {
-                      backgroundColor: activePillColor,
-                      shadowColor: accent.lime,
-                      shadowOpacity: 0.45,
-                      shadowRadius: 14,
-                      shadowOffset: { width: 0, height: 0 },
-                      elevation: 8,
-                    },
-                    pressed && { opacity: 0.7 },
-                  ]}
-                >
-                  <AnimatedTabIcon
-                    name={focused ? config.active : config.inactive}
-                    size={21}
-                    color={focused ? accent.lime : c.tabBarInactive}
-                    focused={focused}
-                  />
-                  <Text
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    style={[
-                      styles.label,
-                      { color: focused ? accent.lime : c.tabBarInactive },
-                    ]}
+                <View key={name} style={styles.itemSlot}>
+                  <Pressable
+                    onPress={handlePress}
+                    onLongPress={handleLongPress}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: focused }}
+                    accessibilityLabel={config.label}
                   >
-                    {config.label}
-                  </Text>
-                </Pressable>
+                    {({ pressed }) => (
+                      <View
+                        style={[
+                          styles.item,
+                          focused && {
+                            backgroundColor: activePillColor,
+                            shadowColor: accent.lime,
+                            shadowOpacity: 0.45,
+                            shadowRadius: 14,
+                            shadowOffset: { width: 0, height: 0 },
+                            elevation: 8,
+                          },
+                          pressed && { opacity: 0.7 },
+                        ]}
+                      >
+                        <AnimatedTabIcon
+                          name={focused ? config.active : config.inactive}
+                          size={21}
+                          color={focused ? accent.lime : c.tabBarInactive}
+                          focused={focused}
+                        />
+                        <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          style={[
+                            styles.label,
+                            { color: focused ? accent.lime : c.tabBarInactive },
+                          ]}
+                        >
+                          {config.label}
+                        </Text>
+                      </View>
+                    )}
+                  </Pressable>
+                </View>
               );
             })}
           </View>
@@ -210,24 +215,32 @@ const styles = StyleSheet.create({
   },
   clip: {
     flex: 1,
+    width: "100%",
     borderRadius: TAB_BAR_HEIGHT / 2,
     overflow: "hidden",
   },
   row: {
     flex: 1,
+    width: "100%",
     flexDirection: "row",
     alignItems: "stretch",
     paddingHorizontal: 6,
   },
-  item: {
+  itemSlot: {
     flex: 1,
-    minHeight: 44,
-    marginVertical: 6,
-    borderRadius: (TAB_BAR_HEIGHT - 12) / 2,
+    height: "100%",
     alignItems: "center",
     justifyContent: "center",
   },
+  item: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 6,
+    paddingVertical: 8,
+    borderRadius: (TAB_BAR_HEIGHT - 12) / 2,
+  },
   label: {
+    textAlign: "center",
     fontFamily: "SpaceGrotesk_700Bold",
     fontSize: 10,
     letterSpacing: 0.5,

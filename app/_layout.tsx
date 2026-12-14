@@ -34,6 +34,7 @@ import { View, Text, Image } from "react-native";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useOfflineQueueProcessor } from "@/hooks/useOfflineQueueProcessor";
+import { useSheetSync } from "@/hooks/useSheetSync";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -68,6 +69,7 @@ function InnerLayout() {
   const setFastingHours = useFastingStore((s) => s.setFastingHours);
   const setEatingHours = useFastingStore((s) => s.setEatingHours);
   const { profile, loading: profileLoading } = useProfile(user?.id ?? null);
+  useSheetSync(user?.id ?? null);
   const { theme } = useThemeStore();
   const { setFromProfile, loadTrackers } = useTrackerStore();
   const accent = getAccentColors(theme);

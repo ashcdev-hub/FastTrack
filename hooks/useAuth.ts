@@ -63,6 +63,15 @@ export function useAuth() {
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!__DEV__ || process.env.EXPO_PUBLIC_DEV_AUTOLOGIN !== "1") return;
+    supabase.auth
+      .signInWithPassword({ email: "test@fasttrack.app", password: "test1234" })
+      .then(({ error }) => {
+        if (error) console.warn("[dev auto-login]", error.message);
+      });
+  }, []);
+
   const signUp = async (email: string, password: string, displayName?: string) => {
     const { error } = await supabase.auth.signUp({
       email,

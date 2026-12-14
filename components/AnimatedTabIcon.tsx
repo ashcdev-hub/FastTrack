@@ -29,6 +29,10 @@ export function AnimatedTabIcon({ name, size = 22, color, focused }: AnimatedTab
   }, [focused]);
 
   const animatedStyle = useAnimatedStyle(() => ({
+    width: size,
+    height: size,
+    alignItems: "center",
+    justifyContent: "center",
     transform: [
       { scale: scale.value },
       { scale: focused ? pulse.value : 1 },

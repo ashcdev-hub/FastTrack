@@ -98,6 +98,11 @@ Expo's unified codebase reduces the overhead of native development while maintai
 - **Food log staging persistence**: meal building survives app restart
 - **Connectivity detection** via NetInfo with animated offline banner
 
+### Spreadsheet Sync (optional)
+- **Opt-in webhook sync**: mirrors the last 14 days of fasting sessions, workouts, food entries and weight to an external spreadsheet endpoint
+- **Configured by env vars**: `EXPO_PUBLIC_SHEET_WEBHOOK_URL` + `EXPO_PUBLIC_SHEET_TOKEN` (unset = sync disabled)
+- **Runs automatically**: on launch, on app foreground, and every few minutes while open; edits/deletes reconcile by source ID
+
 ---
 
 ## Tech Stack
@@ -112,7 +117,7 @@ Expo's unified codebase reduces the overhead of native development while maintai
 | Data Fetching | TanStack Query |
 | AI | Groq (`llama-3.3-70b-versatile` + `llama-4-scout-17b-16e-instruct` vision model) via Supabase Edge Functions |
 | Backend | Supabase (PostgreSQL, Auth, Realtime, Edge Functions) |
-| Auth | Supabase Auth + expo-secure-store (native) / localStorage (web) |
+| Auth | Supabase Auth + expo-secure-store (native release) / AsyncStorage (dev) / localStorage (web) |
 | Native Modules | expo-blur (glass), expo-camera (barcode), expo-notifications, expo-secure-store, expo-background-fetch (keep-alive) |
 | Icons | MaterialCommunityIcons (`@expo/vector-icons`) |
 | Animations | react-native-reanimated |
@@ -147,6 +152,11 @@ Create a `.env` file:
 ```
 EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+# Optional spreadsheet sync (leave unset to disable)
+EXPO_PUBLIC_SHEET_WEBHOOK_URL=https://your-webhook-url
+EXPO_PUBLIC_SHEET_TOKEN=your-token
+# Dev only: auto sign-in with the test account (e.g. in the iOS Simulator)
+EXPO_PUBLIC_DEV_AUTOLOGIN=1
 ```
 
 ### Running
@@ -177,6 +187,10 @@ For JS-only changes after first install:
 eas update --branch production --message "fix description"
 ```
 
+> **Xcode 27 note:** `ios/` is generated (gitignored). After `prebuild`/`pod install`, if the build complains about iOS deployment targets below 15.0 or Swift static-library modules (Google Sign-In deps), force every pod target to the app deployment target in the Podfile `post_install` and enable modular headers for `GoogleUtilities`/`RecaptchaInterop`, then re-run `pod install`.
+
+> **Simulator testing:** run `npx expo start` and open the app in the iOS Simulator for instant Fast Refresh. With `EXPO_PUBLIC_DEV_AUTOLOGIN=1`, dev builds sign in with the test account automatically; dev auth sessions use AsyncStorage instead of SecureStore (see `lib/supabase.ts`).
+
 ---
 
 ## Project Structure
@@ -193,8 +207,8 @@ FastTrack/
 │   ├── (auth)/             # Login & signup
 │   └── (onboarding)/       # Onboarding wizard
 ├── components/             # 30 reusable components
-├── hooks/                  # 15 custom hooks
-├── lib/                    # Utilities, types, theme, offline support, keep-awake.ts
+├── hooks/                  # 16 custom hooks
+├── lib/                    # Utilities, types, theme, offline support, keep-awake.ts, spreadsheet sync
 ├── store/                  # Zustand stores
 ├── scripts/                # keep-supabase-awake.sh + launchd plist (Mac keep-alive)
 ├── .github/workflows/      # keep-supabase-awake.yml (server-side keep-alive cron)
