@@ -591,6 +591,7 @@ export function SettingsPanel({ userId, initialExpand }: SettingsPanelProps) {
           { id: "fasting" as TrackerId, label: "Fasting", icon: "timer-outline" },
           { id: "workouts" as TrackerId, label: "Workouts", icon: "dumbbell" },
           { id: "food" as TrackerId, label: "Food", icon: "food-apple-outline" },
+          { id: "cessation" as TrackerId, label: "Quit habits", icon: "timer-off-outline" },
           { id: "period" as TrackerId, label: "Period", icon: "calendar-heart" },
         ]).map((t) => (
           <View key={t.id} className="flex-row justify-between items-center py-3" style={{ borderBottomWidth: 1, borderBottomColor: c.divider }}>

@@ -43,7 +43,7 @@ export type DailySummary = {
   generated_at: string;
 };
 
-export type TrackerId = "fasting" | "workouts" | "food" | "period";
+export type TrackerId = "fasting" | "workouts" | "food" | "period" | "cessation";
 
 export type Profile = {
   id: string;
@@ -160,6 +160,23 @@ export type WeightLogEntry = {
   weight_kg: number;
   logged_at: string;
   created_at: string;
+};
+
+export type CessationTimer = {
+  id: string;
+  user_id: string;
+  name: string;
+  icon_name: string | null;
+  unit_label: string;
+  daily_amount: number;
+  cost_per_unit: number;
+  currency_symbol: string;
+  quit_at: string;
+  status: "active" | "archived";
+  sort_order: number;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
 };
 
 export type PeriodLogEntry = {

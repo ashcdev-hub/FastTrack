@@ -1,4 +1,6 @@
 import { Platform } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CESSATION_MILESTONES_DAYS } from "@/lib/cessation";
 
 // expo-notifications is unsupported on Android Expo Go (SDK 53+).
 // The native module crashes during load, so we skip it entirely on Android.
@@ -223,4 +225,63 @@ export async function checkAndNotifyStreakMilestone(completedFasts: number) {
       seconds: 2,
     },
   });
+}
+
+// --- Cessation milestone notifications ---
+
+function cessationKey(timerId: string) {
+  return `@fasttrack_cessation_notifs_${timerId}`;
+}
+
+export async function cancelCessationMilestones(timerId: string) {
+  await ensureNotificationsLoaded();
+  if (!Notifications) return;
+  try {
+    const raw = await AsyncStorage.getItem(cessationKey(timerId));
+    if (!raw) return;
+    const ids: string[] = JSON.parse(raw);
+    for (const id of ids) {
+      await Notifications.cancelScheduledNotificationAsync(id);
+    }
+    await AsyncStorage.removeItem(cessationKey(timerId));
+  } catch {
+    // best effort
+  }
+}
+
+export async function scheduleCessationMilestones(timerId: string, habitName: string, quitAtIso: string) {
+  await ensureNotificationsLoaded();
+  if (!Notifications) return;
+
+  await cancelCessationMilestones(timerId);
+
+  const start = new Date(quitAtIso).getTime();
+  if (Number.isNaN(start)) return;
+  const now = Date.now();
+  const ids: string[] = [];
+
+  for (const days of CESSATION_MILESTONES_DAYS) {
+    const at = start + days * 86400000;
+    const seconds = Math.floor((at - now) / 1000);
+    if (seconds <= 0) continue;
+    const id = await Notifications.scheduleNotificationAsync({
+      content: {
+        title: `${days} day${days === 1 ? "" : "s"} free from ${habitName}`,
+        body: "Keep going. Your quit timer is still running.",
+        sound: true,
+        data: { screen: "cessation" },
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds,
+      },
+    });
+    ids.push(id);
+  }
+
+  try {
+    await AsyncStorage.setItem(cessationKey(timerId), JSON.stringify(ids));
+  } catch {
+    // best effort
+  }
 }

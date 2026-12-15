@@ -18,6 +18,8 @@ import { useFoodLog } from "@/hooks/useFoodLog";
 import { usePeriodLog } from "@/hooks/usePeriodLog";
 import { useCycleTracker } from "@/hooks/useCycleTracker";
 import { usePeriodSettings } from "@/hooks/usePeriodSettings";
+import { useCessationTimers } from "@/hooks/useCessationTimers";
+import { formatElapsed, formatMoney, getElapsedParts, moneySaved } from "@/lib/cessation";
 import { useGoalStore } from "@/store/useGoalStore";
 import { useProfile } from "@/hooks/useProfile";
 import { useWeightLog } from "@/hooks/useWeightLog";
@@ -45,6 +47,7 @@ export default function HomeScreen() {
   const { fastingHours, eatingHours } = useFastingStore();
   const { profile } = useProfile(user?.id ?? null);
   const { isEnabled } = useTrackerStore();
+  const { activeTimers: cessationTimers } = useCessationTimers(user?.id);
   const { goals: workoutGoals } = useWorkoutGoals(user?.id);
   const { todayTotals } = useWorkoutLog(user?.id, profile?.weight_kg ?? null);
   const { totalMl, addWater } = useWaterLog(user?.id);
@@ -218,6 +221,38 @@ export default function HomeScreen() {
                 <Text style={{ color: c.textSecondary, fontFamily: "Inter_400Regular", fontSize: 13, lineHeight: 18 }}>
                   {getPhaseDef(cycleInfo.phase).fastingSuggestion}
                 </Text>
+              </GlassPanel>
+            </View>
+            </StaggerPanel>
+          ) : null}
+
+          {/* Quit Habits */}
+          {isEnabled('cessation') && cessationTimers.length > 0 ? (
+            <StaggerPanel index={2}>
+            <View className="mb-section-gap">
+              <GlassPanel as="pressable" onPress={() => router.push("/(tabs)/cessation")} className="p-5">
+                <Text style={{ color: c.textMuted, fontFamily: "SpaceGrotesk_700Bold", fontSize: 12, letterSpacing: 1, marginBottom: 12, textTransform: "uppercase" }}>
+                  Quit Habits
+                </Text>
+                {cessationTimers.map((timer, i) => {
+                  const now = new Date();
+                  return (
+                    <View key={timer.id} className="flex-row items-center gap-3 py-2" style={{ borderTopWidth: i > 0 ? 1 : 0, borderTopColor: c.divider }}>
+                      <View className="items-center justify-center rounded-lg" style={{ width: 36, height: 36, backgroundColor: accent.limeBg, borderWidth: 1, borderColor: accent.limeBorder }}>
+                        <MaterialCommunityIcons name={(timer.icon_name ?? "timer-off") as any} size={20} color={accent.lime} />
+                      </View>
+                      <View className="flex-1">
+                        <Text style={{ color: c.text, fontFamily: "Inter_700Bold", fontSize: 14 }} numberOfLines={1}>{timer.name}</Text>
+                        <Text style={{ color: c.textMuted, fontFamily: "Inter_400Regular", fontSize: 12 }}>
+                          {formatElapsed(getElapsedParts(timer.quit_at, now))} free
+                        </Text>
+                      </View>
+                      <Text style={{ color: accent.mint, fontFamily: "SpaceGrotesk_600SemiBold", fontSize: 14 }}>
+                        {formatMoney(moneySaved(timer, now), timer.currency_symbol)}
+                      </Text>
+                    </View>
+                  );
+                })}
               </GlassPanel>
             </View>
             </StaggerPanel>

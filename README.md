@@ -71,8 +71,9 @@ Expo's unified codebase reduces the overhead of native development while maintai
 ### Profile & Settings
 - **Weight tracking** with chart, goal weight, weight change indicator
 - **Unit preferences**: kg/lbs, cm/ft, ml/fl oz
+- **Quit timers**: configurable trackers for smoking, vaping, alcohol or any habit, with elapsed time, units avoided, money saved and milestones. Multiple timers can run at once.
 - **Dark-only design** with a fixed palette, so there is no appearance toggle to manage
-- **Modular tracker system**: enable/disable Fasting, Workouts, Food, or Period independently
+- **Modular tracker system**: enable/disable Fasting, Workouts, Food, Quit habits, or Period independently
 - **Local notifications** for fast reminders, water, and milestones
 - **Settings inline** (no standalone settings page)
 - **Dynamic fasting phase insights** during active fasts
@@ -219,7 +220,7 @@ FastTrack/
 
 ## Database
 
-18 migrations covering:
+19 migrations covering:
 
 | Migration | Description |
 |-----------|-------------|
@@ -241,6 +242,7 @@ FastTrack/
 | `period_tracker` | Period log table + cycle settings on profiles |
 | `workout_sort_order` | Sort order column on workout_goals for exercise reordering |
 | `workout_groups` | Workout group tables for organising exercises |
+| `cessation_timers` | Configurable quit timers (habit, unit, cost, quit time, status) with RLS |
 | `workout_groups` | Workout group tables for organizing exercises |
 
 All tables have RLS enabled with `auth.uid() = user_id` policies.

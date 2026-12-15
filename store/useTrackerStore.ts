@@ -9,6 +9,7 @@ export const DEFAULT_TRACKERS: Record<TrackerId, boolean> = {
   workouts: true,
   food: true,
   period: false,
+  cessation: false,
 };
 
 type TrackerStore = {

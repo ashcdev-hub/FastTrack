@@ -294,7 +294,7 @@ Correct: `REFERENCES auth.users(id) ON DELETE CASCADE ON UPDATE CASCADE`
 - `notification_preferences` (JSONB)
 - `unit_preferences` (JSONB), weight: kg/lbs, height: cm/ft, water: ml/floz
 - `quick_add_foods` (JSONB), array of food names for quick-add grid
-- `enabled_trackers` (JSONB), which trackers are enabled: fasting, workouts, food, period
+- `enabled_trackers` (JSONB), which trackers are enabled: fasting, workouts, food, cessation, period
 - `period_settings` (JSONB), cycle_length, period_duration, luteal_phase_length
 
 **fasting_sessions**, `id`, `user_id`, `start_time`, `end_time`, `status`, `fasting_duration_minutes`, `fasting_schedule`, `created_at`
@@ -323,6 +323,8 @@ Correct: `REFERENCES auth.users(id) ON DELETE CASCADE ON UPDATE CASCADE`
 
 **period_log**, `id`, `user_id`, `log_date`, `flow_intensity`, `cramps`, `mood`, `energy`, `headache`, `bloating`, `cravings`, `notes`, `created_at`
 
+**cessation_timers**, `id`, `user_id`, `name`, `icon_name`, `unit_label`, `daily_amount`, `cost_per_unit`, `currency_symbol`, `quit_at`, `status` (active/archived), `sort_order`, `notes`, `created_at`, `updated_at`
+
 ### Migrations
 - `20250608000000_initial_schema.sql`: core tables
 - `20250608000001_auto_profile_trigger.sql`: auto-create profile
@@ -342,6 +344,7 @@ Correct: `REFERENCES auth.users(id) ON DELETE CASCADE ON UPDATE CASCADE`
 - `20250702000014_period_tracker.sql`: period_log table + period_settings JSONB column
 - `20250704000015_workout_sort_order.sql`: sort_order column on workout_goals
 - `20250715000016_workout_groups.sql`: workout group tables
+- `20261014000017_cessation_timers.sql`: cessation_timers table with RLS
 
 ### RLS
 All tables have RLS enabled. Policies use `auth.uid() = user_id`.
@@ -366,6 +369,8 @@ FastTrack/
 │       ├── fast.tsx             # Fast tab: timer, schedule, check-ins, calendar, prev fasts
 │       ├── workouts.tsx         # Workouts tab: exercise panels, log sets
 │       ├── log-food.tsx         # Log tab: macros panel, Log Meal button, calendar, today's meals
+│       ├── cessation.tsx        # Quit tab: configurable habit timers, avoided units, money saved, milestones
+│       ├── period.tsx           # Period tab: cycle calendar and symptom logging
 │       └── profile.tsx          # Profile tab: achievements, weight, stats, settings, sign out
 ├── components/
 │   ├── FastingTimer.tsx         # SVG progress ring (theme-aware)
@@ -393,6 +398,8 @@ FastTrack/
 │   ├── WorkoutTrendsChart.tsx   # SVG line chart of reps (cyan) and calories (lime) over 30 days
 │   ├── WeightTracker.tsx        # Weight logging + recent entries (supports unit prefs)
 │   ├── WeightChart.tsx          # SVG weight line chart
+│   ├── CessationTimerCard.tsx   # Quit timer card: elapsed time, avoided units, savings, next milestone
+│   ├── CessationFormModal.tsx   # Create/edit quit timer sheet (icon picker, amounts, quit date/time)
 │   ├── GlassPanel.tsx           # Glass card wrapper (View or Pressable via `as` prop)
 │   ├── GlassSheet.tsx           # Frosted bottom-sheet / dialog surface with grabber and spring entrance
 │   ├── GlassBackdrop.tsx        # Blur layer (BlurView native, backdrop-filter applied to the DOM on web)
@@ -438,6 +445,7 @@ FastTrack/
 │   ├── useOfflineQueueProcessor.ts # Replays queued mutations on reconnect
 │   ├── useToast.ts              # Toast notification state
 │   ├── usePeriodLog.ts          # Period log CRUD + offline queue
+│   ├── useCessationTimers.ts    # Quit timers CRUD + offline queue (create/update/reset/archive/delete)
 │   ├── useCycleTracker.ts       # Cycle phase detection + prediction
 │   └── usePeriodSettings.ts     # Period settings on profile
 │   ├── useTabBarAutoHide.ts     # Scroll handler + idle timer for the floating tab bar
@@ -460,6 +468,7 @@ FastTrack/
 │   ├── notifications.ts
 │   ├── fasting-phases.ts        # Fasting phase calculator (6 phases + eating phase)
 │   ├── cycle-phases.ts          # Cycle phase detection + prediction + fertile window
+│   ├── cessation.ts             # Quit timer maths: elapsed, units avoided, money saved, milestones
 │   ├── exercise-icons.ts        # SVG markup + registry for workout icons (MingCute + Lucide)
 │   ├── units.ts                 # Unit conversion (kg↔lbs, cm↔ft, ml↔floz)
 │   ├── offline-queue.ts         # AsyncStorage-backed mutation queue
@@ -470,7 +479,7 @@ FastTrack/
 ├── widgets/                    # Home screen widget plans + implementations (deferred)
 ├── supabase/
 │   ├── schema.sql
-│   ├── migrations/              # 14 migrations
+│   ├── migrations/              # 19 migrations
 │   └── functions/
 │   └── functions/
 │       ├── daily-summary/
@@ -611,8 +620,18 @@ SQL Editor if tables return PGRST205. Then check why the workflow stopped firing
 - PeriodSettingsModal: configure cycle length (21-45), period duration (2-10), luteal phase (10-17) with steppers + presets
 - Past Periods history list with start/end dates
 - Home tab: Cycle Phase panel with phase badge and fasting tip
+- Home tab: Quit Habits panel when the cessation tracker is enabled and timers are active
 - AI coach context includes cycle phase, day, and fertile status
 - Tab controlled by tracker toggle (hidden when disabled)
+
+### Quit Tab
+- Configurable quit timers for any habit: name, icon, unit label, previous daily amount, cost per unit and currency symbol
+- Live elapsed timer computed from `quit_at`, so it stays correct when the app is killed
+- Units avoided and money saved derived from the previous daily amount and cost per unit
+- Next milestone progress (1d, 3d, 7d, 14d, 30d, 90d, 180d, 1y) with local milestone notifications
+- Multiple active timers at once, plus reset (slip), archive/restore, edit and delete
+- Home tab panel summarising active timers with elapsed time and money saved
+- Tab controlled by tracker toggle (hidden when disabled, data retained)
 
 ### Settings
 - Profile details (name, gender, age, weight, height, BMI with color coding)
@@ -620,13 +639,13 @@ SQL Editor if tables return PGRST205. Then check why the workflow stopped firing
 - Notifications preferences (iOS only, Android Expo Go skips notifications)
 - Daily water goal presets (1.5L–3.5L)
 - Preferences (weight/height/water unit selectors)
-- Trackers (enable/disable Fasting, Workouts, Food, Period)
+- Trackers (enable/disable Fasting, Workouts, Food, Quit habits, Period)
 - Sign Out
 
 The app is dark only, so there is no appearance setting. Settings are inline in the Profile tab (no standalone settings page) and all headbars are clean (no bell icons, no cog icons).
 
 ## Notifications
-- **Local push** (native only): `expo-notifications`, fast reminder, check-in reminder, water reminders, streak milestones. Scheduled on start fast, cancelled on break/end. Web silently no-ops. **Notifications are iOS-only on Expo Go (SDK 53+ removed Android push support).**
+- **Local push** (native only): `expo-notifications`, fast reminder, check-in reminder, water reminders, streak milestones, cessation milestones. Scheduled on start fast, cancelled on break/end. Cessation milestone notification IDs are stored per timer in AsyncStorage and cancelled on reset/archive/delete/edit. Web silently no-ops. **Notifications are iOS-only on Expo Go (SDK 53+ removed Android push support).**
 - **Email digest**: Supabase Edge Function `daily-summary`, nightly at user-configured time, queries food_log + water_log + workouts, sends via Resend API (only if `RESEND_API_KEY` env var is set on the edge function).
 - **Personal-team iOS builds** do not support remote APNs; local scheduled notifications only. Remote push requires a paid Apple Developer account.
 
@@ -813,6 +832,9 @@ See [Building for iOS (Standalone App)](#building-for-ios-standalone-app) above 
 - [x] Top-level ErrorBoundary: class component catching render-time crashes, theme-aware fallback UI with "Try Again" (resets boundary) and "Go Home" (navigates to tabs) buttons, dev-only error detail panel, placed in root layout wrapping Stack
 - [x] UI animation overhaul: animated pressable scale feedback, smooth ring/bar fills via `withTiming`, skeleton shimmer sweep, tab bar icon bounce + pulse, staggered panel entrance on Home, animated header with breathing logo, splash/loading logo, ambient floating background circles, login entrance sequence (fade+scale+glow), gradient video overlay, barcode laser line, session confetti celebration, LayoutAnimation for expand/collapse, weight chart line drawing
 
+- [x] Cessation timers: configurable multi-habit quit timers with live elapsed, avoided units, money saved, milestones, Home panel, tracker toggle and local milestone notifications
+- [x] Cessation timers database migration with RLS (20261014000017), applied to the linked Supabase project
+
 ## Next Steps
 
 ### Completed
@@ -909,6 +931,7 @@ See [Building for iOS (Standalone App)](#building-for-ios-standalone-app) above 
 | 89 | **Glass sheets for every modal** | 37 bottom sheets and centred dialogs moved to `GlassSheet` with frosted backdrop, grabber, spring entrance, keyboard lift and floating margins. Transparent modals switched from slide to fade, and `GlassBackdrop` applies the web blur directly to the DOM node. | Done |
 | 90 | **Light mode removed** | Deleted the LIGHT palette, light accent branch, theme persistence, system-appearance listener and the Settings appearance section. `useThemeStore` is fixed to dark and `app.json` sets `userInterfaceStyle: "dark"`. | Done |
 | 91 | **Fast tab protocol label** | Removed the "CURRENT PROTOCOL" header that shifted the page when a schedule was picked. The selected ratio now renders inside the idle timer ring through `centerLabel`. | Done |
+| 92 | **Cessation timers** | New opt-in tracker for quitting any habit. Multiple active timers with configurable name, icon, unit, previous daily amount, cost per unit, currency symbol and quit date/time. Live elapsed time, units avoided, money saved and next-milestone progress, plus Home panel and local milestone notifications. New `cessation_timers` table with RLS (migration applied), `useCessationTimers` hook with offline queue, `CessationTimerCard`, `CessationFormModal` and Quit tab. Default off in Settings and onboarding. No new native modules. | Done |
 
 ### Known Bugs
 | # | Bug | Area | Description |
